@@ -42,9 +42,9 @@ Outra forma é editar ou criar arquivos através da interface do GitHub. A difer
 Caso tenha familiaridade com a ferramenta em linha de comando `git`, há também os roteiros específicos. Os links abaixo remetem a cada um desses roteiros, para você estudar qual melhor se adapta ao seu estilo de trabalho:
 
 * <del>Roteiro do Editor Online</del>
-* [Roteiro do GitHub](https://github.com/phpdocbrbridge/traducao/wiki/Roteiro-GitHub)
+* [Roteiro do GitHub](https://github.com/php/doc-pt_br/wiki/Roteiro-GitHub)
 * <del>Roteiro do SVN em linha de comando</del>
-* [Roteiro do git em linha de comando](https://github.com/phpdocbrbridge/traducao/wiki/Roteiro-Git)
+* [Roteiro do git em linha de comando](https://github.com/php/doc-pt_br/wiki/Roteiro-Git)
 
 **Nota da tradução:** Esses dois roteiros acima são os que de fato tem de ser utilizados pelos tradutores em Português do Brasil. Tendo isso e mente continue lendo o resto desse guia traduzido, pois ele contém varias questões de projeto e estilo, que também devem ser seguidos. Depois de terminar de ler esse guia, escolha um dos roteiros acima, para daí dar os primeiros passos práticos numa tradução.
 
@@ -153,7 +153,7 @@ Abra os arquivos e os edite. Simples assim.
 
 Para adicionar novos arquivos na documentação original, há algumas opções automatizadas para extensões, explicadas no [PHP Manual Contribution Guide](http://doc.php.net/tutorial/editing.php).
 
-Arquivos inexistentes na tradução mas que existem no original em Inglês, basta criar o arquivo com o mesmo nome,  no mesmo caminho relativo a partir de `phpdoc/{LANG}`. O processo de tradução em si é mais longo, e uma das linhas do arquivo original tem de ser [alterada nas traduções](https://github.com/phpdocbrbridge/traducao/wiki/Tag-de-revis%C3%A3o).
+Arquivos inexistentes na tradução mas que existem no original em Inglês, basta criar o arquivo com o mesmo nome,  no mesmo caminho relativo a partir de `phpdoc/{LANG}`. O processo de tradução em si é mais longo, e uma das linhas do arquivo original tem de ser [alterada nas traduções](https://github.com/php/doc-pt_br/wiki/Tag-de-revis%C3%A3o).
 
 ## Validando suas alterações
 
@@ -172,7 +172,7 @@ Se você tiver permissão de escrita no git (*commit karma*), você mesmo pode e
 
 * Realizando um [*pull request*  via seu *fork* GitHub](https://help.github.com/articles/creating-a-pull-request/);
 
-* Realizando um `commit` local seguido de um `push` contra o seu repositório, e depois abrir um [*pull request*](https://github.com/phpdocbrbridge/traducao/wiki/Roteiro-Git) no repositório espelho.
+* Realizando um `commit` local seguido de um `push` contra o seu repositório, e depois abrir um [*pull request*](https://github.com/php/doc-pt_br/wiki/Roteiro-Git) no repositório espelho.
 
 ## Visualizando as alterações online 
 
