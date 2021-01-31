@@ -1,7 +1,7 @@
 
 > Essa é uma tradução, com adaptações, do [PHP Manual Contribution Guide](http://doc.php.net/tutorial/). Leitura necessária para quem deseja realizar contribuições maiores ao manual do PHP.
 
-> O texto aqui difere substancialmente do referido guia, pois esta tradução já inclui os novos procedimentos após a migração de ferramental do SVN para o git. Pessoas com bom domínio de Inglês técnicos estão convidadas a enviar *patchs* para ajustar ou sincronizar o guia original na direção de refletir essa migração.
+> O texto aqui difere substancialmente do referido guia em algumas partes, pois esta tradução já inclui os novos procedimentos após a migração de ferramental do SVN para o git. Pessoas com bom domínio de Inglês técnico estão convidadas a enviar *patchs* para ajustar ou sincronizar o guia original na direção de refletir essa migração.
 
 # Introdução
 
@@ -43,14 +43,14 @@ Caso tenha familiaridade com a ferramenta em linha de comando `git`, há também
 
 * <del>Roteiro do Editor Online</del>
 * [Roteiro do GitHub](https://github.com/phpdocbrbridge/traducao/wiki/Roteiro-GitHub)
-* <del>[Roteiro do SVN em linha de comando](https://github.com/phpdocbrbridge/traducao/wiki/Roteiro-SVN)</del>
+* <del>Roteiro do SVN em linha de comando</del>
 * [Roteiro do git em linha de comando](https://github.com/phpdocbrbridge/traducao/wiki/Roteiro-Git)
 
 **Nota da tradução:** Esses dois roteiros acima são os que de fato tem de ser utilizados pelos tradutores em Português do Brasil. Tendo isso e mente continue lendo o resto desse guia traduzido, pois ele contém varias questões de projeto e estilo, que também devem ser seguidos. Depois de terminar de ler esse guia, escolha um dos roteiros acima, para daí dar os primeiros passos práticos numa tradução.
 
 ## Obtendo acesso de escrita no `git`
 
-Se você sentir que gostou desse tipo de trabalho, e o está realizando regularmente, existe uma forma mais eficiente que é utilizar o git diretamente. Isso requer uma credencial PHP.net. Depois de realizar traduções por alguns meses, converse com os tradutores/autores de como solicitar uma.
+Se você sentir que gostou desse tipo de trabalho, e o está realizando regularmente, existe uma forma mais eficiente que é utilizar o git diretamente. Isso requer uma credencial do site oficial do PHP. Depois de realizar traduções por alguns meses, converse com os tradutores/autores de como solicitar uma.
 
 Mas esse é o último passo. Primeiro é preciso conseguir alterar o manual. A próxima seção explica como obter os fontes do manual e como eles estão estruturados.
 
@@ -59,6 +59,8 @@ Mas esse é o último passo. Primeiro é preciso conseguir alterar o manual. A p
 ## Baixando os fontes
 
 Os fontes do Manual do PHP estão armazenados em um repositório git. Você não precisa de um acesso especial para realizar o `clone` (cópia local dos arquivos), mas precisará de tal acesso se quiser enviar alterações ao servidor. Esse tutorial assume que você tem um conhecimento básico do git. Caso contrário você a respeito dessa ferramenta com no livro <ins>[Pro Git](https://git-scm.com/book/en/v2).
+
+**Tradução Português do Brasil:** Se é a primeira vez lidando com o git, pode também consultar o guia prático e extremamente resumido disponível em [rogerdudler.github.io](https://rogerdudler.github.io/git-guide/index.pt_BR.html).
 
 Para baixar os arquivos do manual, utilize os seguintes comandos:
 
@@ -79,9 +81,9 @@ Estes comandos criarão um diretório chamado `phpdoc`, que você pode mudar par
 
 Caso vá trabalhar exclusivamente com ferramentas online esse passo não é necessário, pois esses arquivos estarão disponíveis nas próprias ferramentas.
 
-Os comandos acima puxam os fontes de repositórios espelhos, que são a porta de entrada oficinal para contribuições ao manual de pessoas sem uma credencial no site oficial do PHP. Os editores com credenciais podem fazer o checkout diretamente contra os repositórios originais, a saber: `git@git.php.net:/doc/base.git` e `git@git.php.net:/doc/en.git`. Links dos repositórios origem das traduções podem ser obtidos em [no repositório gitweb do PHP](http://git.php.net/?a=project_list;pf=doc).
+Os comandos acima puxam os fontes de repositórios espelhos, que são a porta de entrada oficinal para contribuições ao manual de pessoas sem uma credencial no site oficial do PHP. Os editores e tradutores com credenciais podem fazer o checkout diretamente contra os repositórios originais, a saber: `git@git.php.net:/doc/base.git` e `git@git.php.net:/doc/en.git`. Links dos repositórios origem das traduções podem ser obtidos no [repositório gitweb do PHP](http://git.php.net/?a=project_list;pf=doc).
 
-A sequência de comandos completa para quem, por exemplo, vai trabalhar no manual em Português do Brasil é o seguinte:
+A sequência de comandos completa para quem por exemplo vai trabalhar no manual em Português do Brasil é o seguinte:
 
 ```
 mkdir phpdoc
@@ -96,7 +98,7 @@ php doc-base/configure.php --with-lang=pt_BR
 
 A estrutura dos arquivos fontes do manual é bem intuitiva. A parte mais complicada é a documentação das extensões, que são a maior parte do manual, dado que todas as funções são agrupadas como extensões.
 
-A documentação das extensões estão localizadas em pastas com nome `/phpdoc/{LANG}/reference/nome_da_extensao/`. Por exemplo, a documentação da extensão calendário existe na pasta `/phpdoc/{LANG}/reference/calendar/`. Lá você encontrará vários arquivos.
+A documentação das extensões estão localizadas em pastas com nome `/phpdoc/{LANG}/reference/EXTENSION_NAME/`. Por exemplo, a documentação da extensão calendário existe na pasta `/phpdoc/{LANG}/reference/calendar/`. Lá você encontrará vários arquivos.
 
 * `book.xml` - Funciona como um container da extensão, possuindo um prefácio.
 
@@ -168,21 +170,21 @@ Caso esteja validando os fontes originais você pode omitir o argumento `with-la
 
 Se você tiver permissão de escrita no git (*commit karma*), você mesmo pode enviar as alterações diretamente. Caso não possua, as alterações podem ser enviadas por outros canais:
 
-* Realizando um [*pull request*](https://help.github.com/articles/creating-a-pull-request/) via seu *fork* GitHub;
+* Realizando um [*pull request*  via seu *fork* GitHub](https://help.github.com/articles/creating-a-pull-request/);
 
-* Realizando um `commit` local seguido de um `push` contra o seu repositório, e depois abrir um [*pull requests*](https://github.com/phpdocbrbridge/traducao/wiki/Roteiro-Git) ao repositório espelho.
+* Realizando um `commit` local seguido de um `push` contra o seu repositório, e depois abrir um [*pull request*](https://github.com/phpdocbrbridge/traducao/wiki/Roteiro-Git) no repositório espelho.
 
 ## Visualizando as alterações online 
 
-A documentação é compilada toda noite às 23:00 CST, e então sincronizada em vários sites espelho. Um site espelho especial é o disponível no link [docs.php.net](http://docs.php.net/), onde a compilação do manual é atualizada a cada seis horas. Se algum erro ocorrer, a mensagem é encaminhada para a lista apropriada (`doc-{LANG}@lists.php.net`). Os logs das compilações estão disponíveis no endereço [http://doc.php.net/logs/](http://doc.php.net/logs/).
+A documentação é compilada toda noite às 23:00 CST, e então sincronizada em vários sites espelho. Um site espelho especial está disponível no link [docs.php.net](http://docs.php.net/), onde a compilação do manual é atualizada a cada seis horas. Se algum erro ocorrer, a mensagem é encaminhada para a lista apropriada (`doc-{LANG}@lists.php.net`). Os logs das compilações estão disponíveis no endereço [http://doc.php.net/logs/](http://doc.php.net/logs/).
 
 # Guia de estilo
 
 ## Requisitos técnicos
 
-* Todos os arquivos **devem** estar codificados utilizando UTF-8 sem BOM;
+* Todos os arquivos **devem** estar codificados utilizando UTF-8 sem BOM
 
-* Utilizar somente fins de linha estilo Unix (`\n`).
+* Utilizar somente fins de linha estilo Unix (`\n`)
 
 **Observação**: Esses requisitos já são cumpridos pelos ferramentas online. Se aplicam especificamente para quem faz edições offline.
 
@@ -200,7 +202,7 @@ No XML faça endentação do código utilizando um espaço apenas. Não use tabu
 
 **Fontes em Inglês**: Pontuação no Manual do PHP segue as regras gramaticais anglófonas. Quando escrevendo sentenças sequenciais, como descrições de funções, pontuação normal deve ser utilizada. Listas, títulos, e fragmentos de sentenças não devem ser pontuadas com ponto final. Sentenças não devem ter dois espaços entre si. Vírgulas e apóstrofos devem ser utilizados apropriadamente.
 
-**Fontes em Português**: O mesmo se aplica, porém utilizando as regras do último Acordo Gramatical. Em específico, não é comum em Português que o conectivo *e* seja precedido de vírgula (ao contrário do parágrafo acima, onde foi copiado o estilo em Inglês) e adjetivos e outros qualificativos precedem o substantivo (em Inglês é o inverso). 
+**Fontes em Português**: O mesmo se aplica, porém utilizando as regras do último Acordo Gramatical. Em específico, não é comum em Português que o conectivo *e* seja precedido de vírgula (ao contrário do parágrafo acima, onde foi copiado o estilo em Inglês) e adjetivos e outros qualificativos precedem o substantivo (sendo que o Inglês adota o inverso).
 
 ## Personalização
 
@@ -226,19 +228,19 @@ O Manual do PHP é um documento técnico, e assim deve estar escrito. O uso de "
 
 Vários termos não ingleses, técnicos, são utilizados no corpo do manual, sem uma indicação do estilo apropriado a ser utilizado. A lista disponível no [tutorial em inglês](http://doc.php.net/tutorial/style.php) serve para clarear a questão.
 
-Em Português, alguns termos são traduzidos, alguns não. Termos antigos, normalmente utilizados na área não são traduzidos (*string*), termos com equivalentes *comuns* costumam ser (função, exceção), e termos pouco comuns são mantidos no original, ainda que recentes (*thread*, *prefork*).
+Em Português, alguns termos são traduzidos, alguns não. Termos antigos normalmente utilizados na área não são traduzidos (*string*), enquanto que termos com equivalentes *comuns* costumam ser (função, exceção), e termos pouco comuns são mantidos no original ainda que sejam recentes (*thread*, *prefork*).
 
-Infelizmente não existe uma distinção clara (ou vocabulário padronizado) do que traduzir ou não, então isso fica por conta da sensibilidade do tradutor. Em último caso, deve-se traduzir os termos quais se espera encontrar numa conversa entre profissionais de informática, em vez da tradução visando um completo iniciante. Por exemplo: *thread* em vez de encadeamento, *trait* em vez caraterística, e assim por diante.
+Infelizmente não existe uma distinção clara ou vocabulário padronizado do que traduzir ou não, então isso fica por conta da sensibilidade do tradutor. Em último caso, evita-se traduzir os termos quais se espera encontrar numa conversa entre profissionais de informática, em vez da tradução visando um completo iniciante. Por exemplo: *thread* em vez de encadeamento, *trait* em vez caraterística, e assim por diante.
 
 # Apêndices
 
 O [PHP Manual Contribution Guide](http://doc.php.net/tutorial/) contém uma série de apêndices, com informações pontuais. Replicar aqui os dados específicos é contraproducente. A seguir é dado um resumo dessas informações, mas fica a sugestão de ler o texto original.
 
-O primeiro apêndice é uma [FAQ](http://doc.php.net/tutorial/faq.php), com informações pertinentes sobre como documentar uma nova extensão, commitar ou não texto padrão, o que fazer se o `configure.php` cair por segfault, como fazer links para métodos de classe, como documentar informações de versionamento, links externos, formatação de notas, documentação de parâmetros opcionais, como lidar com texto repetitivo, e como configurar o Subversion.
+O primeiro apêndice é uma [FAQ](http://doc.php.net/tutorial/faq.php), com informações pertinentes sobre como documentar uma nova extensão, commitar ou não texto padrão, o que fazer se o `configure.php` cair por segfault, como fazer links para métodos de classe, como documentar informações de versionamento, links externos, formatação de notas, documentação de parâmetros opcionais, como lidar com texto repetitivo, e como configurar o git.
 
-Essas são questões mais pertinentes aos editores dos originais do manual. De pertinente à tradução é a FAQ **Do I need to edit these entities* files?**. A resposta é não. Arquivos cujo conteúdo é apenas uma lista de *entities* XML são gerados automaticamente, e não devem ser traduzidos. Mesmo que tal arquivo seja editado manualmente no original (ou seja, está adicionado no git) ele não deve ser replicado na tradução.
+Essas são questões mais pertinentes aos editores dos originais do manual. De pertinente à tradução é a FAQ **Do I need to edit these entities&ast; files?**. A resposta é não. Arquivos cujo conteúdo é apenas uma lista de *entities* XML são gerados automaticamente, e não devem ser traduzidos. Mesmo que tal arquivo seja editado manualmente no original (ou seja, está adicionado no git) ele não deve ser replicado na tradução.
 
-O segundo apêndice contém detalhes do processo de [compilação do manual](http://doc.php.net/tutorial/builds.php). Horários de sync entre espelhos, nomes das máquinas e seus responsáveis, quais linguagens são compiladas ou estão desativadas e afins.
+O segundo apêndice contém detalhes do processo de [compilação do manual](http://doc.php.net/tutorial/builds.php). Horários de sincronização entre espelhos, nomes das máquinas e seus responsáveis, quais linguagens são compiladas ou estão desativadas e afins.
 
 O terceiro apêndice é bem interesse, e merece uma leitura: [Porque nós nos importamos com espaços invisíveis](http://doc.php.net/tutorial/whitespace.php). Esse é um padrão que é seguido à risca nos originais, mas que infelizmente nas traduções o negócio é bem mais relaxado. Vale a pena conhecer, e mais, praticar, como uma forma de gerar *diffs bonitos*, e assim ser mais *respeitado* nas comunidades open source.
 
