@@ -1,0 +1,2 @@
+- Atualizar links para revcheck.php temporário
+- Após publicação do revcheck web oficial, atualizar links para ele.
