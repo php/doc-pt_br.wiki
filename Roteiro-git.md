@@ -11,9 +11,9 @@ Para contribuir com o manual são quatro passos, assim resumidos:
 1. Baixar ou atualizar os arquivos fontes;
 2. Traduzir ou sincronizar uma tradução;
 3. Validar a consistência do manual;
-4. *Commit* e *pull request*.
+4. *Commit*, *push* e *pull request*.
 
-Embora seja possível utilizar ambientes Windows (e outros) para traduzir o manual, o ambiente explicado aqui é um Linux (especificamente Debian/Ubuntu), dada a facilidade de instalação (ou virtualização) dessa distribuição em particular.
+Embora seja possível utilizar ambientes Windows e outros para traduzir o manual, o ambiente explicado aqui é um Linux (especificamente Debian/Ubuntu), dada a facilidade de instalação (ou virtualização) dessa distribuição em particular.
 
 ### Passo Zero: *Fork* e obtendo os fontes
 
@@ -36,7 +36,7 @@ Depois é preciso baixar os fontes uma única vez. Para tanto, execute:
 ```
 # Configurações iniciais
 
-GITHUB_FORK_USERNAME=[seu login GitHub]
+GITHUB_FORK_USERNAME=seu.login.github.aqui
 mkdir phpdoc
 cd phpdoc
 
@@ -72,7 +72,7 @@ Haverá três diretórios aqui:
 * **en**: Contém os originais do manual, em inglês.
 * **pt_BR**: Contém as traduções do manual, especificamente a tradução para português do Brasil.
 
-Você somente vai mexer com arquivos dentro de `pt_BR`. Para ver se tudo deu certo, faça um `cd pt_BR; git status`, qual deve retornar algo como:
+Você somente vai mexer com arquivos dentro de `pt_BR`. Para ver se tudo deu certo, faça um `(cd pt_BR; git status)`, qual deve retornar algo como:
 
 ```
 No ramo master
@@ -113,6 +113,7 @@ cd pt_BR
 git fetch upstream
 git checkout master
 git merge upstream/master -m "Upstream merge."
+git status
 cd ..
 php base/configure.php --with-lang=pt_BR --enable-xml-details
 ```
@@ -133,7 +134,7 @@ O manual do PHP é um documento enorme, e trabalho não falta. Você pode escolh
 
 4. [Arquivos não traduzidos](http://doc.php.net/revcheck.php?p=missfiles&lang=pt_BR): Aparecem no manual totalmente em inglês.
 
-Os links acima aponta para um ferramental que se encontra (em Janeiro/2021) ainda desatualizado. Para conseguir uma relação atualizada, execute:
+Os links acima apontam para um ferramental que se encontra ainda desatualizado (Janeiro/2021). Para conseguir uma relação atualizada, execute:
 
 ```
 wget -O revcheck.php https://raw.githubusercontent.com/alfsb/phpdoc/main/revcheck.php
@@ -141,11 +142,11 @@ php revcheck.php pt_BR > revcheck.html
 xdg-open revcheck.html 
 ```
 
-O processo de tradução em si é bem simples. Arquivos originais e traduzido tem sempre os mesmos caminhos relativos, mudando apenas a pasta inicial, `en` ou `pt_BR`. No caso da tradução de arquivo inexistente na pasta `pt_BR` basta criá-lo, simplesmente. Depois é abrir ambos os arquivos, original e tradução, copiar o XML em inglês e traduzir a parte texto, preservando *tags* e comentários XML.
+O processo de tradução em si é bem simples. Arquivos originais e traduzidos tem os mesmos caminhos relativos, mudando apenas a pasta inicial, `en` ou `pt_BR`. No caso de arquivo inexistente na tradução, basta criá-lo. Depois é abrir ambos os arquivos, original e tradução, copiar o XML em inglês e traduzir a parte texto, preservando *tags* e comentários XML.
 
 **Dica 1:** Veja como [configurar um editor de texto simples](https://github.com/php/doc-pt_br/wiki/Editores-de-texto), que permita abrir os arquivos lado a lado ou que permitam alternar abas rapidamente via teclado. Abrir arquivos lado a lado ajuda na hora de novas traduções, e o rápido alternar abas permite descobrir alterações estruturais "no olho".
 
-**Dica 2:** Tente preservar a [quantidade linhas igual entre os arquivos além de manter as tags estruturais nas mesmas linhas entre original e tradução](https://github.com/php/doc-pt_br/wiki/Guia-de-edi%C3%A7%C3%A3o-do-manual#comprimentos-de-linha). Isso fará muita diferença depois, na hora de atualizar as traduções. É muito mais fácil detectar o que é preciso atualizar quando essa “compatibilidade estrutural” é preservada.
+**Dica 2:** Tente preservar a [quantidade linhas igual entre os dois arquivos, além de manter as tags estruturais nas mesmas linhas entre original e tradução](https://github.com/php/doc-pt_br/wiki/Guia-de-edi%C3%A7%C3%A3o-do-manual#comprimentos-de-linha). Isso fará muita diferença depois, na hora de atualizar as traduções. É muito mais fácil detectar o que é preciso atualizar quando essa “compatibilidade estrutural” é preservada.
 
 **Sempre** que terminar uma tradução ou atualização, não se esqueça de **sincronizar a tag de revisão**, conforme explicado o formato explicado a seguir:
 
@@ -158,7 +159,7 @@ Onde:
 * `hhhh`: É o hash **completo** que aparece nas primeiras linhas do arquivo original em inglês.
 * `xxxx`: É o login do tradutor que último mexeu no arquivo, ou seja, você. Caso possua uma credencial PHP.net é o seu login puro (sem arroba), caso não possua uma credencial preencher com `@seu.login.github` (com arroba).
 * `ssss`: É um código de status, conforme abaixo.
-* `yyyy,zzzz`: Uma relação de logins dos tradutores anteriores. Logins separados por vírgula.
+* `yyyy,zzzz`: Uma relação de todas as pessoas que trabalharam no arquivo. Logins separados por vírgula.
 
 Os valores previstos para o Status são:
 
@@ -166,13 +167,13 @@ Os valores previstos para o Status são:
 * `revision`: Significa que a tradução está pronta, mas que o tradutor solicita que outra pessoa revise.
 * `wip`: Sigla de *work in progress*, uma tradução que está no meio do caminho. Entre em contato *maintainer* do arquivo ou discuta a situação na lista, caso encontre um arquivo ainda `wip` depois de muito tempo.
 
-Basicamente o que você faz é sincronizar o hash da tradução a partir do hash no arquivo original e inserir seu login na lista CREDITS.
+Basicamente o que você faz é atualizar o texto traduzido, sincronizar o hash da tradução a partir do hash no arquivo original, inserir seu login em `Maintainer:` e acrescentar seu login na lista `CREDITS:`.
 
 **Observação:** Os scripts de monitoração das traduções utilizam expressões regulares bem simples para ler a tag de revisão, então os espaços, ordem e formato geral das tags precisam ser exatamente como nos exemplos acima. De outra forma o script não rastreará corretamente as traduções.
 
 ### Passo 3: Validar a consistência do manual
 
-Antes fazer um `push` no seu repositório ou enviar um *pull request* ao repositório ponte é estritamente necessário validar se a alteração não quebra a compilação do manual. Isso é feito através do comando:
+Antes fazer um `push` no seu repositório ou enviar um *pull request* ao repositório espelho, é estritamente necessário validar se a alteração não quebra a compilação do manual. Isso é feito através do comando:
 
 ```
 php base/configure.php --with-lang=pt_BR --enable-xml-details
@@ -180,23 +181,17 @@ php base/configure.php --with-lang=pt_BR --enable-xml-details
 
 Caso tenha definido o arquivo `conf.sh` acima, basta executá-lo. E daí vem a segunda regra geral: **Antes de gerar o patch atualize e valide.**
 
-Ou o que é mais fácil de lembrar: **Antes de começar e assim que acabar `./conf.sh`**
+Ou o que é mais fácil de lembrar: **Sempre execute o `./conf.sh`, ao começar ou acabar!**
 
 **Observação 1:** O `conf.sh` atualiza o manual antes de compilar. Isso pode ser bom por um lado (melhora a certeza que o manual compilará *depois* que enviar suas alterações), mas pode ter o efeito colateral de quebrar a *sua compilação local* por causa de alguma *alteração de terceiros*. Isso dificulta o problema de separar se a quebra é por conta de alguma alteração sua ou de algo que foi trazido na atualização. Mas não tem muita escapatória. Ninguém vai aplicar um patch com o manual quebrado, menos vai aplicar um patch que aparentemente quebre a compilação do manual, então melhor correr atrás e ter o manual sempre validando.
 
 **Observação 2:** Existe uma maneira de [visualizar suas alterações localmente](http://doc.php.net/tutorial/local-setup.php), sem esperar a publicação no site oficial. Mas isso também exige a instalação de um *toolchain* bem mais complicado. É bem possível conviver só validando o manual localmente, e revisar o resultado visual direto no servidor [http://docs.php.net/manual/pt_BR/](http://docs.php.net/manual/pt_BR/), um mirror que é atualizado a cada seis horas. Caso a alteração não apareça aqui depois desse tempo, pode ter ocorrido algum problema na compilação automática do manual, e os [logs](http://doc.php.net/logs/) devem ser verificados.
 
-### Passo 4: `add/commit/push` e pull request
+### Passo 4: Envio do seu trabalho
 
-Após realizar as alterações desejadas, execute um:
+Após realizar as alterações desejadas, execute um `git status` para verificar a lista de arquivos modificados, ver se não teve alguma coisa inesperadamente alterada.
 
-```
-git status
-```
-
-para verificar a lista de arquivos modificados, ver se não teve alguma coisa inesperadamente alterada.
-
-Todos os arquivos que for encaminhar devem ser acrescentados no commit (mesmo que sejam arquivos já no git), assim:
+Todos os arquivos ou alterações que quiser enviar *devem* ser acrescentados no commit (mesmo em arquivos pré-existentes), ou seja, é preciso fazer o `git add` em todos os arquivos, assim:
 
 ```
 git add caminho/arquivo.xml
@@ -208,9 +203,9 @@ Para fechar um pacote de alterações no seu repositório local, rode um
 git commit -m "MESSAGE"
 ```
 
-sendo `MESSAGE` um resumo das suas alterações, em inglês. Pode ser um simples `Update translation.`. No Guia há uma descrição de como escrever mensagens melhores.
+sendo `MESSAGE` um resumo das suas alterações, em inglês. Pode ser um simples `Update translation.`. No Guia há uma descrição de como escrever mensagens melhores, que inclusive disparam comandos automatizados.
 
-É preciso por último enviar o commit local ao seu repositório GitHub. Para tanto execute um:
+É preciso ainda enviar o commit local ao seu repositório GitHub. Para tanto execute um:
 
 ```
 git push origin master
@@ -222,4 +217,4 @@ Ufa!
 
 Parece muita coisa, e da primeira vez deve dar medo. Mas não se preocupe. Depois quer fizer um ou duas vezes, fica bastante automático, e o medo desaparece.
 
-E é isso. Terminou, daí é GOTO 1.
+E é isso. Terminou, daí é [GOTO 1](#passo-1-atualizando-os-fontes).
