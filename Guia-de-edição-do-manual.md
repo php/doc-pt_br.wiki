@@ -29,24 +29,24 @@ Você deve escrever uma mensagem para a *maillist* [phpdoc@lists.php.net](mailto
 
 ### Para tradutores
 
-Para se inscrever na lista da tradução para Português do Brasil mande um email em branco para [doc-pt-br-subscribe@lists.php.net](mailto:doc-pt-br-subscribe@lists.php.net), e para conversar, basta mandar emails normais para o endereço [doc-pt-br@lists.php.net](mailto:doc-pt-br@lists.php.net).
+Para se inscrever na lista da tradução para Português do Brasil mande um email em branco para [doc-pt-br-subscribe@lists.php.net](mailto:doc-pt-br-subscribe@lists.php.net). Para conversar basta mandar emails normais para o endereço [doc-pt-br@lists.php.net](mailto:doc-pt-br@lists.php.net).
 
-### Altere alguns arquivos, crie alguns *patchs*
+### Altere alguns arquivos, crie alguns *patchs* ou *pull requests*
 
 Esse passo é requirido para mostrar que você é um humano de verdade, e que deseja trabalhar e que no geral sabe como fazer isso.
 
-<del>A forma mais simples de iniciar é utilizando o [Online Documentation Editor](https://edit.php.net/), que lhe permite logar com um credencial Facebook/Twitter/Google e editar a documentação. Suas alterações serão revisadas  e eventualmente aceitas por alguém que possua acesso ao SVN.</del> <ins>Não tem ninguém cuidando dos patchs enviados para esse ambiente, considerado desde 2016 como abandonado. A migração SVN/git tornou essa alternativa inviável, já que não funciona desde então.</ins>
+<del>A forma mais simples de iniciar é utilizando o [Online Documentation Editor](https://edit.php.net/), que lhe permite logar com um credencial Facebook/Twitter/Google e editar a documentação. Suas alterações serão revisadas  e eventualmente aceitas por alguém que possua acesso ao SVN.</del> <ins>Não tem ninguém cuidando dos patchs enviados para esse antigo ambiente, considerado desde 2016 como abandonado pela tradução Português do Brasil. A migração SVN-git tornou essa alternativa inviável, já que não funciona desde então.</ins>
 
-Outra forma é editar ou criar arquivos através da interface do GitHub. A diferença é que é necessário criar uma conta no GitHub, e realizar um *fork* do repositório antes de começar, e cadastrar *pull requests* quando terminar suas alterações.
+Outra forma é editar ou criar arquivos através de um espelho GitHub. A diferença é que é necessário criar uma conta no GitHub, e realizar um *fork* do repositório antes de começar, e cadastrar *pull requests* quando terminar suas alterações.
 
 Caso tenha familiaridade com a ferramenta em linha de comando `git`, há também os roteiros específicos. Os links abaixo remetem a cada um desses roteiros, para você estudar qual melhor se adapta ao seu estilo de trabalho:
 
 * <del>Roteiro do Editor Online</del>
-* [Roteiro do GitHub](https://github.com/php/doc-pt_br/wiki/Roteiro-GitHub)
+* [Roteiro GitHub](https://github.com/php/doc-pt_br/wiki/Roteiro-GitHub) (web)
 * <del>Roteiro do SVN em linha de comando</del>
-* [Roteiro do git em linha de comando](https://github.com/php/doc-pt_br/wiki/Roteiro-Git)
+* [Roteiro git](https://github.com/php/doc-pt_br/wiki/Roteiro-Git) (linha de comando)
 
-**Nota da tradução:** Esses dois roteiros acima são os que de fato tem de ser utilizados pelos tradutores em Português do Brasil. Tendo isso e mente continue lendo o resto desse guia traduzido, pois ele contém varias questões de projeto e estilo, que também devem ser seguidos. Depois de terminar de ler esse guia, escolha um dos roteiros acima, para daí dar os primeiros passos práticos numa tradução.
+**Nota da tradução:** Esses dois roteiros práticos acima são os que de fato tem de ser utilizados pelos tradutores em Português do Brasil. Tenha isso em mente, mas continue lendo o resto desse guia, pois ele contém varias questões de projeto e estilo, que também devem ser seguidos. Depois de terminar de ler esse guia, escolha um dos roteiros acima, para daí dar os primeiros passos práticos na tradução.
 
 ## Obtendo acesso de escrita no `git`
 
@@ -134,9 +134,9 @@ Há alguns outros arquivos importantes, não relacionado às extensões.
 
 ## Somente para traduções
 
-Se algum arquivo não existe na sua tradução, o equivalente em Inglês será utilizado na compilação do manual. Isso significa que você *não deve colocar arquivos sem tradução* nos diretórios da tradução. Isso causará confusão na compilação, e poderá fazer que alguns utilitários parar de funcionar.
+Se algum arquivo não existe na sua tradução, o equivalente em Inglês será utilizado na compilação do manual. Isso significa que você *não deve colocar arquivos sem tradução* nos diretórios da tradução. Isso causará confusão na compilação, e poderá fazer que alguns utilitários parem de funcionar.
 
-Alguns arquivos que existem nos fontes originais não devem ser replicados na tradução. Ou por serem arquivos que só contém dados estruturais, sem texto traduzível (arquivos `/reference/*/entities.*.xml`), ou ainda por serem arquivos gerados automaticamente (por exemplo, `/reference/*/versions.xml`). Para lembrar, só devem ser acrescentados na tradução os arquivos *modificados* por tradução, e se deve replicar arquivos inalterados. *Patchs* com esse tipo de arquivos são recusados.
+Alguns arquivos que existem nos fontes originais não devem ser replicados na tradução. Ou por serem arquivos que só contém dados estruturais, sem texto traduzível (arquivos `/reference/*/entities.*.xml`), ou ainda por serem arquivos gerados automaticamente (por exemplo, `/reference/*/versions.xml`). Para lembrar, só devem ser acrescentados na tradução os arquivos *modificados* por texto traduzido, e não se deve replicar arquivos sem alteração alguma. *Patchs* com arquivos inalterados serão recusados recusados.
 
 # Editando os fontes do manual
 
@@ -147,7 +147,7 @@ Quando for editar os fontes do manual, você tem de lembrar de algumas coisas:
 
 ## Editando arquivos existentes
 
-Abra os arquivos e os edite. Simples assim.
+Abra os arquivos e altere o texto. Simples assim.
 
 ## Adicionando nova documentação
 
@@ -157,22 +157,38 @@ Arquivos inexistentes na tradução mas que existem no original em Inglês, bast
 
 ## Validando suas alterações
 
-Cada vez que fizer alterações nos fontes da documentação, seja no Inglês ou numa tradução, você deve validar essas alterações para garantir que o manual esteja compilando sem erros. O script [configure.php](http://svn.php.net/viewvc/phpdoc/doc-base/trunk/configure.php?view=markup) contido no repositório [doc-base](http://svn.php.net/viewvc/phpdoc/doc-base/) realiza essa validação. O que você deve fazer é executá-lo:
+Cada vez que fizer alterações nos fontes da documentação, seja no Inglês ou numa tradução, você deve validar essas alterações para garantir que o manual esteja compilando sem erros. O script [configure.php](http://git.php.net/?p=doc/base.git;a=blob;f=configure.php;hb=HEAD) contido no repositório [base](http://git.php.net/?p=doc/base.git;a=tree) realiza essa validação. O que você deve fazer é executá-lo:
 
 ```
 cd phpdoc
 php doc-base/configure.php --with-lang={LANG}
 ```
 
-Caso esteja validando os fontes originais você pode omitir o argumento `with-lang`. Quando o processamento acima termina com a mensagem `All good. Saving .manual.xml… done.` então o documento é válido, e você pode então submeter as alterações.
+Caso esteja validando os fontes originais você pode omitir a opção `--with-lang`. Quando o processamento acima termina com a mensagem `All good. Saving .manual.xml… done.` então o documento é válido, e você pode então submeter as alterações.
 
 ## Enviando suas alterações
 
-Se você tiver permissão de escrita no git (*commit karma*), você mesmo pode enviar as alterações diretamente. Caso não possua, as alterações podem ser enviadas por outros canais:
+Se você tiver permissão de escrita no git (*commit karma*), você mesmo pode enviar as alterações diretamente. Caso não possua, as alterações podem ser enviadas dos outros canais:
 
-* Realizando um [*pull request*  via seu *fork* GitHub](https://help.github.com/articles/creating-a-pull-request/);
+* **Espelho GitHub:** Realizando um [*pull request* a partir do seu *fork*](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request-from-a-fork) tudo pela interface web GitHub;
 
-* Realizando um `commit` local seguido de um `push` contra o seu repositório, e depois abrir um [*pull request*](https://github.com/php/doc-pt_br/wiki/Roteiro-Git) no repositório espelho.
+* **git em linha de comando:** Realizando um `commit` local, seguido de um `push` contra o seu *fork*, e depois abrir um [*pull request*](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request-from-a-fork) contra o repositório espelho;
+
+* **Autores e tradutores:** realizar o `commit` local e `push` diretamente contra os repositórios oficiais.
+
+Atenção deve ser dispensada na hora de formular a mensagem que acompanha os commits. É utilizado o seguinte padrão comum:
+```
+Primeira linha, com brevíssima descrição
+
+Separado por uma linha em branco, uma longa descrição opcional,
+sendo normalmente utilizado texto Markdown simples, com linhas
+limitadas a 70 caracteres ou menos.
+
+Linha final de comandos automáticos.
+```
+A linha final aceita comandos na forma:
+* `Fix #nnnnn: Bug title` -- Automaticamente fecha o respectivo bug no [nugtracker](https://bugs.php.net/);
+* `Closes GH-nnn` -- Automaticamente fecha um *issue* no GitHub associado.
 
 ## Visualizando as alterações online 
 
@@ -192,7 +208,7 @@ A documentação é compilada toda noite às 23:00 CST, e então sincronizada em
 
 **Fontes em Inglês:** Tente fazer com que as linhas no XML tenham 80 letras ou menos. Esse é um requisito suave, com 100 letras sendo o máximo aceitável. Isto facilita por deixar os *diffs* simples, o que é muito útil aos tradutores de todas as linguas. Então siga essa regra cuidadosamente.
 
-**Fontes em Português:** Na tradução para Português do Brasil é sugerido um outro estilo. Tente fazer com que o arquivo traduzido tenha o mesmo *número de linhas* que o arquivo original, em particular, que as linhas contenham (quase) as mesmas tags nas mesmas linhas, nem que para isso as linhas fiquem bem mais compridas que as 80~100 letras dos originais. Isso porque o Inglês é uma língua bem mais sisuda que o Português, então igualar o número de linhas em média aumenta o tamanho das linhas individuais. Manter o mesmo número de linhas, e as tags quase nas mesmas linhas entre original e tradução, ajudam enormemente no processo de *atualização* da tradução, então tente sempre fazer isso.
+**Fontes traduzidos:** Nas traduções é sugerido um outro estilo. Tente fazer com que o arquivo traduzido tenha o mesmo *número de linhas* que o arquivo original. Em particular, que as linhas contenham quase as mesmas tags nas mesmas linhas, nem que para isso as linhas fiquem bem mais compridas que as linhas do texto original. Isso porque o Inglês é uma língua bem sucinta, de forma que as linhas traduzidas tendem a serem bem maiores. Manter o mesmo número de linhas, e as *tags* quase nas mesmas linhas entre original e tradução ajudam enormemente no processo de *atualização* das traduções, que é a maior parte do esforço.
 
 ## *Whitespaces*
 
@@ -204,9 +220,9 @@ No XML faça endentação do código utilizando um espaço apenas. Não use tabu
 
 **Fontes em Português**: O mesmo se aplica, porém utilizando as regras do último Acordo Gramatical. Em específico, não é comum em Português que o conectivo *e* seja precedido de vírgula (ao contrário do parágrafo acima, onde foi copiado o estilo em Inglês) e adjetivos e outros qualificativos precedem o substantivo (sendo que o Inglês adota o inverso).
 
-## Personalização
+## Personificação
 
-O Manual do PHP é um documento técnico, e assim deve estar escrito. O uso de "você" é comum no manual, o que o deixa com uma aparência nada profissional. Somente é permitido a personalização em duas seções: o Tutorial e nas FAQs.
+O Manual do PHP é um documento técnico, e assim deve estar escrito. O uso de "você" é comum no manual, o que o deixa com uma aparência pouco profissional. Somente é permitido a personificação em duas seções: o Tutorial e nas FAQs.
 
 **Exemplo incorreto:** `Você pode utilizar o segundo parâmetro opcional para indicar tags que não devem ser eliminadas.`
 
@@ -228,7 +244,7 @@ O Manual do PHP é um documento técnico, e assim deve estar escrito. O uso de "
 
 Vários termos não ingleses, técnicos, são utilizados no corpo do manual, sem uma indicação do estilo apropriado a ser utilizado. A lista disponível no [tutorial em inglês](http://doc.php.net/tutorial/style.php) serve para clarear a questão.
 
-Em Português, alguns termos são traduzidos, alguns não. Termos antigos normalmente utilizados na área não são traduzidos (*string*), enquanto que termos com equivalentes *comuns* costumam ser (função, exceção), e termos pouco comuns são mantidos no original ainda que sejam recentes (*thread*, *prefork*).
+Em Português, alguns termos são traduzidos, alguns não. Termos antigos normalmente utilizados na área não são traduzidos (por exemplo: *string*), enquanto que termos com equivalentes comuns são traduzidos (por exemplo: função, exceção), e termos pouco comuns são mantidos no original mesmo que sejam recentes (*thread*, *prefork*).
 
 Infelizmente não existe uma distinção clara ou vocabulário padronizado do que traduzir ou não, então isso fica por conta da sensibilidade do tradutor. Em último caso, evita-se traduzir os termos quais se espera encontrar numa conversa entre profissionais de informática, em vez da tradução visando um completo iniciante. Por exemplo: *thread* em vez de encadeamento, *trait* em vez caraterística, e assim por diante.
 
