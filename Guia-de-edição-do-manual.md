@@ -187,7 +187,7 @@ limitadas a 70 caracteres ou menos.
 Linha final de comandos automáticos.
 ```
 A linha final aceita comandos na forma:
-* `Fix #nnnnn: Bug title` -- Automaticamente fecha o respectivo bug no [nugtracker](https://bugs.php.net/);
+* `Fix #nnnnn: Bug title` -- Automaticamente fecha o respectivo bug no [bugtracker](https://bugs.php.net/);
 * `Closes GH-nnn` -- Automaticamente fecha um *issue* no GitHub associado.
 
 ## Visualizando as alterações online 
