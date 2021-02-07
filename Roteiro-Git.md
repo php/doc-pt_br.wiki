@@ -150,6 +150,14 @@ O processo de tradução em si é bem simples. Arquivos originais e traduzidos t
 
 **Sempre** que terminar uma tradução ou atualização, não se esqueça de **sincronizar a tag de revisão**, conforme explicado o formato explicado a seguir:
 
+Nos **originais** a linha tem o seguinte formato:
+
+```
+<!-- $Revision: hhhh $ -->
+```
+
+Nos **arquivos traduzidos** essa linha deve ser **substituída** por uma linha no formato:
+
 ```
 <!-- EN-Revision: hhhh Maintainer: xxxx Status: ssss --><!-- CREDITS: xxxx,yyyy -->
 ```
@@ -157,9 +165,9 @@ O processo de tradução em si é bem simples. Arquivos originais e traduzidos t
 Onde:
 
 * `hhhh`: É o hash **completo** que aparece nas primeiras linhas do arquivo original em inglês.
-* `xxxx`: É o login do tradutor que último mexeu no arquivo, ou seja, você. Caso possua uma credencial PHP.net é o seu login puro (sem arroba), caso não possua uma credencial preencher com `@seu.login.github` (com arroba).
+* `xxxx`: É o login do tradutor que mexeu por último no arquivo, ou seja, você. Caso possua uma credencial PHP.net é o seu login puro (sem arroba), caso não possua uma credencial preencher com `@seu.login.github` (com arroba).
 * `ssss`: É um código de status, conforme abaixo.
-* `yyyy,zzzz`: Uma relação de todas as pessoas que trabalharam no arquivo. Logins separados por vírgula.
+* `yyyy,zzzz`: Uma relação de todas as pessoas que trabalharam no arquivo, incluindo você. Logins separados por vírgula.
 
 Os valores previstos para o Status são:
 
