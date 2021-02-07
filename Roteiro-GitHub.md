@@ -2,7 +2,7 @@ Para iniciar com sua contribuição ao manual utilizando o GitHub, é necessári
 
 #### Efetuar seu cadastro no Github
 
-Para tal, entre na [página de cadastro](github.com/join) do Github e faça o seu. É de graça! :+1: 
+Para tal, entre na [página de cadastro](https://github.com/join) do Github e faça o seu. É de graça! :+1: 
 
 ![Cadastro Github](https://raw.githubusercontent.com/alfsb/phpdocbrbridge/main/img/rotgithub1.png)
 
