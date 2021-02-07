@@ -264,22 +264,20 @@ O [penúltimo apêndice](http://doc.php.net/tutorial/user-notes.php) é um guia 
 
 O [último apêndice](http://doc.php.net/tutorial/local-setup.php) ensina como levantar um ambiente de compilação e visualização da documentação, ou seja, como recriar os manuais a partir dos fontes, e como criar um espelho da documentação. Mais interessante para quem quer ver o resultado final das traduções, ou para quem está trabalhando especificamente alterações na parte visual do manual.
 
-# Roteiro para Autores e Tradutores
+# Para Autores e Tradutores
 
 Os autores e tradutores oficiais, que possuam credencial PHP.net podem realizar os procedimentos diretamente contra os repositórios oficias. Segue uma pequena compilação de procedimentos para esse grupo.
 
-1. A autenticação com o repositório git oficial se dá inteiramente por certificados digitais. Você deve depositar seu arquivo `.pub` em seu perfil no sistema []().
+1. A autenticação com o repositório git oficial se dá inteiramente por conexões criptografadas. Você deve depositar sua chave SSH pública (arquivo `id_rsa.pub`) em seu perfil no sistema [master.php.net](https://master.php.net/manage/users.php).
 
 2. O clone deve ser realizado diretamente pelo protocolo nativo git, deixando a opção do acesso por `https://` somente se necessário:
 
 ```
 mkdir phpdoc
 cd phpdoc
-git clone git@git.php.net:/doc/base.git      base
+git clone git@git.php.net:/doc/base.git      doc-base
 git clone git@git.php.net:/doc/en.git        en
 git clone git@git.php.net:/doc/doc-pt_br.git pt_BR
 ```
 
 3. O desenvolvimento da documentação ocorre basicamente no `master/main/trunk`, de forma que um simples `git push` é suficiente para publicar as atualizações, embora isso possa ocasionalmente esbarrar em conflitos que então necessitem de merges e rebases mais complicados. Nada impede que você trabalhe em branchs no ambiente local, branchs esses abandonados logo após um `push`. Mas aí fica a solicitação de squashar os commits locais, realizando pushs mais atômicos.
-
-4. O roteiro que usa os GitHubs espelhos utiliza `doc-base` como diretório de scripts. Isso preserva a estrutura encontrada nos repositórios espelho e refletem a estrutura histórica dos fontes. Acima é possível observar o uso da pasta com o nome simplificado para `base`, que reflete a nomenclatura mais atual dos fontes oficiais. Pouco importa qual sistema de nome use, desde que seja consistente localmente.
