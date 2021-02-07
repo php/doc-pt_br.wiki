@@ -7,13 +7,13 @@ Para facilitar a sincronização entes fontes originais e traduções há uma li
 Nos **originais** a linha tem o seguinte formato:
 
 ```
-<!-- $Revision: nnnnnn $ -->
+<!-- $Revision: hhhh $ -->
 ```
 
 Nos **arquivos traduzidos** essa linha deve ser **substituída** por uma linha no formato:
 
 ```
-<!-- EN-Revision: hhhh Maintainer: xxxx Status: ssss --><!-- CREDITS: xxxx,yyyy -->
+<!-- EN-Revision: hhhh Maintainer: xxxx Status: ssss --><!-- CREDITS: zzzz,yyyy,xxxx -->
 ```
 
 Onde:
@@ -21,7 +21,7 @@ Onde:
 * `hhhh`: É o hash **completo** que aparece nas primeiras linhas do arquivo original em inglês.
 * `xxxx`: É o login do tradutor que mexeu por último no arquivo, ou seja, você. Caso possua uma credencial PHP.net é o seu login puro (sem arroba), caso não possua uma credencial preencher com `@seu.login.github` (com arroba).
 * `ssss`: É um código de status, conforme abaixo.
-* `yyyy,zzzz`: Uma relação de todas as pessoas que trabalharam no arquivo, incluindo você. Logins separados por vírgula.
+* `zzzz,yyyy,xxxx`: Uma relação de todas as pessoas que trabalharam no arquivo, incluindo você. Logins separados por vírgula.
 
 Os valores previstos para o Status são:
 
