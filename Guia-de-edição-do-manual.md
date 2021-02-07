@@ -281,3 +281,23 @@ git clone git@git.php.net:/doc/doc-pt_br.git pt_BR
 ```
 
 3. O desenvolvimento da documentação ocorre basicamente no `master/main/trunk`, de forma que um simples `git push` é suficiente para publicar as atualizações, embora isso possa ocasionalmente esbarrar em conflitos que então necessitem de merges e rebases mais complicados. Nada impede que você trabalhe em branchs no ambiente local, branchs esses abandonados logo após um `push`. Mas aí fica a solicitação de squashar os commits locais, realizando pushs mais atômicos.
+
+4. Após revisar o pull request, baixe-o e teste-o localmente: 
+
+```
+(cd pt_BR; curl https://github.com/php/doc-pt_br/pull/[prnumber].diff | git am)
+php doc-base/configure.php --with-lang=pt_BR --silent --enable-xml-details
+```
+
+Para enviar as alterações, os seguintes comandos. Acrescentar `Closes GH-nnn.` no final do texto fecha o *pull request* automaticamente.
+
+```
+>> git commit --am // Add Closes GH-prnum
+>> git push
+```
+
+Esses comandos vão primeiro solicitar o texto da mensagem, usando o editor padrão, normalmente o `vim`. Se você nunca ouviu falar dom [Vim](https://www.vim.org/), fica a sugestão de executar o comando a seguir para alterar para um editor mais simples:
+
+```
+git config --global core.editor "nano"
+```
