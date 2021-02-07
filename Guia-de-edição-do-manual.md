@@ -284,6 +284,8 @@ git clone git@git.php.net:/doc/doc-pt_br.git pt_BR
 
 4. Após revisar o pull request, baixe-o e teste-o localmente: 
 
+> Os comandos a seguir foram pouco testados. Agradeço comentários por email ou issues comentando sobre eficácia, problemas e alternativas.
+
 ```
 (cd pt_BR; curl https://github.com/php/doc-pt_br/pull/[prnumber].diff | git am)
 php doc-base/configure.php --with-lang=pt_BR --silent --enable-xml-details
@@ -292,8 +294,8 @@ php doc-base/configure.php --with-lang=pt_BR --silent --enable-xml-details
 Para enviar as alterações, os seguintes comandos. Acrescentar `Closes GH-nnn.` no final do texto fecha o *pull request* automaticamente.
 
 ```
->> git commit --am // Add Closes GH-prnum
->> git push
+git commit --am // Add Closes GH-prnum
+git push
 ```
 
 Esses comandos vão primeiro solicitar o texto da mensagem, usando o editor padrão, normalmente o `vim`. Se você nunca ouviu falar dom [Vim](https://www.vim.org/), fica a sugestão de executar o comando a seguir para alterar para um editor mais simples:
