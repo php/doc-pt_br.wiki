@@ -275,9 +275,9 @@ Os autores e tradutores oficiais, que possuam credencial PHP.net podem realizar 
 ```
 mkdir phpdoc
 cd phpdoc
-git clone git@git.php.net:/doc/base.git      doc-base
-git clone git@git.php.net:/doc/en.git        en
-git clone git@git.php.net:/doc/doc-pt_br.git pt_BR
+git clone git@git.php.net:/doc/base.git   doc-base
+git clone git@git.php.net:/doc/en.git     en
+git clone git@git.php.net:/doc/pt_br.git  pt_BR
 ```
 
 3. O desenvolvimento da documentação ocorre basicamente no `master/main/trunk`, de forma que um simples `git push` é suficiente para publicar as atualizações, embora isso possa ocasionalmente esbarrar em conflitos que então necessitem de merges e rebases mais complicados. Nada impede que você trabalhe em branchs no ambiente local, branchs esses abandonados logo após um `push`. Mas aí fica a solicitação de squashar os commits locais, realizando pushs mais atômicos.
