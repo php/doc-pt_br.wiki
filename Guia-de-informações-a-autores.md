@@ -86,6 +86,12 @@ gedit $en $br
 
 ### `test.sh`
 ```
+
+if [[ $# -ne 2 ]]; then
+    echo "Usage: $0 [pr number] [pr author]" >&2
+    exit 1
+fi
+
 rm patch.txt
 wget "https://patch-diff.githubusercontent.com/raw/php/doc-pt_br/pull/$1.patch" -O patch.txt
 (cd pt_BR; git apply ../patch.txt 2>&1 | tee ../merge.txt)
