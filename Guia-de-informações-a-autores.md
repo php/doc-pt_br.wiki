@@ -1,3 +1,6 @@
+**Atenção:** Esse arquivo está desatualizado por conta do descomissionamento dos repositório Git no php.net. Veja o Guia do acesso direto enquanto isso.
+
+
 # Para Autores e Tradutores
 
 Os autores e tradutores oficiais, que possuam credencial PHP.net podem realizar os procedimentos diretamente contra os repositórios oficias. Segue uma pequena compilação de procedimentos para esse grupo.
