@@ -60,9 +60,10 @@ E é isso.
 (cd en;       git pull)
 (cd pt_BR;    git pull)
 
-php doc-base/configure.php --with-lang=pt_BR --enable-xml-details
 #php doc-base/scripts/revcheck.php pt_BR > revcheck.html
 #xdg-open revcheck.html
+
+php doc-base/configure.php --with-lang=pt_BR --enable-xml-details
 
 (cd pt_BR; git status)
 ```
@@ -128,10 +129,5 @@ echo
 ### `wipe.sh`
 ```
 (cd pt_BR; git checkout .)
-
-(cd doc-base; git pull)
-(cd en;       git pull)
-(cd pt_BR;    git pull)
-
 (cd pt_BR; git status)
 ```
