@@ -1,7 +1,7 @@
 
 > Essa é uma tradução, com adaptações, do [PHP Manual Contribution Guide](http://doc.php.net/tutorial/). Leitura necessária para quem deseja realizar contribuições maiores ao manual do PHP.
 
-> O texto aqui difere substancialmente do referido guia em algumas partes, pois esta tradução já inclui os novos procedimentos após a migração de ferramental do SVN para o git. Pessoas com bom domínio de Inglês técnico estão convidadas a enviar *patchs* para ajustar ou sincronizar o guia original na direção de refletir essa migração.
+> O texto aqui difere substancialmente do referido guia em algumas partes, pois esta tradução já inclui os novos procedimentos após a migração de ferramental do SVN para o git, do git para o GitHub. Pessoas com bom domínio de Inglês técnico estão convidadas a enviar *patchs* para ajustar ou sincronizar o guia original na direção de refletir essa migração.
 
 # Introdução
 
@@ -46,11 +46,11 @@ Caso tenha familiaridade com a ferramenta em linha de comando `git`, há também
 * <del>Roteiro do SVN em linha de comando</del>
 * [Roteiro git](https://github.com/php/doc-pt_br/wiki/Roteiro-Git) (linha de comando)
 
-**Nota da tradução:** Esses dois roteiros práticos acima são os que de fato tem de ser utilizados pelos tradutores em Português do Brasil. Tenha isso em mente, mas continue lendo o resto desse guia, pois ele contém varias questões de projeto e estilo, que também devem ser seguidos. Depois de terminar de ler esse guia, escolha um dos roteiros acima, para daí dar os primeiros passos práticos na tradução.
+**Nota da tradução:** Esses dois roteiros práticos acima são os que de fato são utilizados pelos tradutores em Português do Brasil. Tenha isso em mente, mas continue lendo o resto desse guia, pois ele contém varias questões de projeto e estilo, que também devem ser seguidos. Depois de terminar de ler esse guia, escolha um dos roteiros acima, para daí dar os primeiros passos práticos na tradução.
 
 ## Obtendo acesso de escrita no `git`
 
-Se você sentir que gostou desse tipo de trabalho, e o está realizando regularmente, existe uma forma mais eficiente que é utilizar o git diretamente. Isso requer uma credencial do site oficial do PHP. Depois de realizar traduções por alguns meses, converse com os tradutores/autores de como solicitar uma.
+Se você sentir que gostou desse tipo de trabalho, e o está realizando regularmente, existe uma forma mais eficiente que é utilizar o GitHub diretamente. Isso requer uma conta no GitHub e permissões nos repositórios oficiais do PHP. Depois de realizar traduções por alguns meses, converse com os tradutores/autores de como solicitar uma.
 
 Mas esse é o último passo. Primeiro é preciso conseguir alterar o manual. A próxima seção explica como obter os fontes do manual e como eles estão estruturados.
 
@@ -58,7 +58,7 @@ Mas esse é o último passo. Primeiro é preciso conseguir alterar o manual. A p
 
 ## Baixando os fontes
 
-Os fontes do Manual do PHP estão armazenados em um repositório git. Você não precisa de um acesso especial para realizar o `clone` (cópia local dos arquivos), mas precisará de tal acesso se quiser enviar alterações ao servidor. Esse tutorial assume que você tem um conhecimento básico do git. Caso contrário você a respeito dessa ferramenta com no livro <ins>[Pro Git](https://git-scm.com/book/en/v2).
+Os fontes do Manual do PHP estão armazenados repositórios GitHub. Você não precisa de um acesso especial para realizar o `clone` (cópia local dos arquivos), mas precisará de tal acesso se quiser enviar alterações ao servidor. Esse tutorial assume que você tem um conhecimento básico do git. Caso contrário você a respeito dessa ferramenta com no livro <ins>[Pro Git](https://git-scm.com/book/en/v2).
 
 **Tradução Português do Brasil:** Se é a primeira vez lidando com o git, pode também consultar o guia prático e extremamente resumido disponível em [rogerdudler.github.io](https://rogerdudler.github.io/git-guide/index.pt_BR.html).
 
@@ -80,8 +80,6 @@ git clone https://github.com/php/doc-{LANG}.git {LANG}
 Estes comandos criarão um diretório chamado `phpdoc`, que você pode mudar para o que desejar. Esse diretório irá conter uma pasta com os fontes em inglês e uma pasta chamada `doc-base`, contendo alguns utilitários.
 
 Caso vá trabalhar exclusivamente com ferramentas online esse passo não é necessário, pois esses arquivos estarão disponíveis nas próprias ferramentas.
-
-Os comandos acima puxam os fontes de repositórios espelhos, que são a porta de entrada oficinal para contribuições ao manual de pessoas sem uma credencial no site oficial do PHP. Os editores e tradutores com credenciais podem fazer o checkout diretamente contra os repositórios originais, a saber: `git@git.php.net:/doc/base.git` e `git@git.php.net:/doc/en.git`. Links dos repositórios origem das traduções podem ser obtidos no [repositório gitweb do PHP](http://git.php.net/?a=project_list;pf=doc).
 
 A sequência de comandos completa para quem por exemplo vai trabalhar no manual em Português do Brasil é o seguinte:
 
@@ -157,7 +155,7 @@ Arquivos inexistentes na tradução mas que existem no original em Inglês, bast
 
 ## Validando suas alterações
 
-Cada vez que fizer alterações nos fontes da documentação, seja no Inglês ou numa tradução, você deve validar essas alterações para garantir que o manual esteja compilando sem erros. O script [configure.php](http://git.php.net/?p=doc/base.git;a=blob;f=configure.php;hb=HEAD) contido no repositório [base](http://git.php.net/?p=doc/base.git;a=tree) realiza essa validação. O que você deve fazer é executá-lo:
+Cada vez que fizer alterações nos fontes da documentação, seja no Inglês ou numa tradução, você deve validar essas alterações para garantir que o manual esteja compilando sem erros. O script [configure.php](https://github.com/php/doc-base/blob/master/configure.php) contido no repositório [doc-base](https://github.com/php/doc-base) realiza essa validação. O que você deve fazer é executá-lo:
 
 ```
 cd phpdoc
@@ -174,7 +172,7 @@ Se você tiver permissão de escrita no git (*commit karma*), você mesmo pode e
 
 * **git em linha de comando:** Realizando um `commit` local, seguido de um `push` contra o seu *fork*, e depois abrir um [*pull request*](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request-from-a-fork) contra o repositório espelho;
 
-* **Autores e tradutores:** realizar o `commit` local e `push` diretamente contra os repositórios oficiais.
+* **Autores e tradutores:** realizar o `commit` local e `push` [diretamente](https://github.com/php/doc-pt_br/wiki/Guia-do-acesso-direto) contra os repositórios oficiais.
 
 Atenção deve ser dispensada na hora de formular a mensagem que acompanha os commits. É utilizado o seguinte padrão comum:
 ```
