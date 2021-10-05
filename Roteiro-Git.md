@@ -1,8 +1,10 @@
 ## Introdução
 
-Este roteiro é destinado àqueles que querem contribuir com o manual do PHP utilizando o `git` em linha de comando. É especificamente destinado que preferem esse ambiente em particular, mas também àqueles que ainda não possuem credenciais PHP.net, mas que pretendem se tornar tradutores permanentes do manual.
+Este roteiro é destinado àqueles que querem contribuir com o manual do PHP utilizando o `git` em linha de comando. É especificamente destinado que preferem esse ambiente em particular, mas também àqueles que pretendem se tornar tradutores permanentes do manual.
 
 Para contribuições esporádicas ou sem instalação de ferramentas veja o roteiro de como realizar contribuições pela [interface web do GitHub](https://github.com/php/doc-pt_br/wiki/Roteiro-GitHub).
+
+> **AVISO:**: Boa parte dos comandos `git` abaixo não foram revisados, e usam um fluxograma adaptado de várias fontes. Caso você seja um usuário proficiente do `git`, solicitados a revisão e contribuição dos comandos abaixo, de forma que sejam incentivados o uso de poucos scripts padronizados (um `conf.sh` que somente baixa dados e roda o teste, `push.sh` que squasha e realiza o push e `wipe.sh` para apagar alterações locais e fazer o rebase).
 
 ## Procedimento geral
 
@@ -17,7 +19,7 @@ Embora seja possível utilizar ambientes Windows e outros para traduzir o manual
 
 ### Passo Zero: *Fork* e obtendo os fontes
 
-Os fontes oficiais são gerenciados num [repositório git oficial](http://git.php.net/) e alguns [repositórios GitHub espelhos](https://github.com/php/). Autores e tradutores com credenciais podem operar contra o repositório oficinal diretamente. Para utilizar esse roteiro sem uma credencial (o mais comum), é preciso ir no repositório espelho `doc-pt_br` e realizar um [*fork*](https://github.com/php/doc-pt_br/fork).
+Os fontes oficiais são gerenciados nos [repositórios GitHub oficiais](https://github.com/php/). Autores e tradutores com acesso podem operar contra o repositório oficinal diretamente. Para utilizar esse roteiro sem acesso (o caso mais comum), é preciso ir no repositório `doc-pt_br` e realizar um [*fork*](https://github.com/php/doc-pt_br/fork).
 
 É necessário também que o `git` em linha de comando esteja instalado no computador. Num terminal, verifique a instalação:
 
@@ -36,15 +38,15 @@ Depois é preciso baixar os fontes uma única vez. Para tanto, execute:
 ```
 # Configurações iniciais
 
-GITHUB_FORK_USERNAME=seu.login.github.aqui
+GITHUB_USERNAME=seu_login_github_aqui
 mkdir phpdoc
 cd phpdoc
 
 # Primeira baixa de arquivos
 
-git clone git@git.php.net:/doc/base.git
-git clone git@git.php.net:/doc/en.git
-git clone https://github.com/$GITHUB_FORK_USERNAME/doc-pt_br pt_BR
+git clone git@github.com:php/doc-base.git               doc-base
+git clone git@github.com:php/doc-en.git                 en
+git clone git@github.com:php/$GITHUB_USERNAME/doc-pt_br pt_BR
 
 # Configurando o espelho como uma fonte de atualizações
 
@@ -68,7 +70,7 @@ ls
 
 Haverá três diretórios aqui:
 
-* **base**: Contém *scritps* e outros arquivos necessários a compilação do manual.
+* **doc-base**: Contém *scritps* e outros arquivos necessários a compilação do manual.
 * **en**: Contém os originais do manual, em inglês.
 * **pt_BR**: Contém as traduções do manual, especificamente a tradução para português do Brasil.
 
@@ -99,7 +101,7 @@ cd ..
 Isso vai atualizar todos os repositórios git e baixar no seu fork quaisquer alterações realizadas no repositório espelho. Após atualizar é interessante também executar o seguinte:
 
 ```
-php base/configure.php --with-lang=pt_BR --enable-xml-details
+php doc-base/configure.php --with-lang=pt_BR --enable-xml-details
 ```
 
 Esse script verifica a integridade dos fontes XML. Está tudo bem se no final aparecer um gatinho em ASCII art. Se acabar em erro o jeito é trabalhar no erro primeiro, já que começar com o manual inconsistente impede de realizar o passo 3.
@@ -115,7 +117,7 @@ git checkout master
 git merge upstream/master -m "Upstream merge."
 git status
 cd ..
-php base/configure.php --with-lang=pt_BR --enable-xml-details
+php doc-base/configure.php --with-lang=pt_BR --enable-xml-details
 ```
 
 Para tornar esse arquivo executável, execute um `chmod +x conf.sh`. Para executar basta rodar `./conf.sh` ou um `source conf.sh`.
@@ -126,20 +128,19 @@ E aqui surge a primeira regra geral: **Antes de começar, atualize e valide.**
 
 O manual do PHP é um documento enorme, e trabalho não falta. Você pode escolher que tipo de contribuição realizar. Em ordem de prioridade:
 
-1. [Arquivos desatualizados](http://doc.php.net/revcheck.php?p=files&lang=pt_BR): Arquivos anteriormente traduzidos mas que foram posteriormente tiveram os originais atualizados.
+1. [Arquivos desatualizados](http://doc.php.net/revcheck.php?p=files&lang=pt_br): Arquivos anteriormente traduzidos mas que foram posteriormente tiveram os originais atualizados.
 
-2. [Arquivos sem tags](http://doc.php.net/revcheck.php?p=misstags&lang=pt_BR): Arquivos traduzidos mas que a ausência de tags de tradução (ver abaixo) impedem acompanhar a sincronia.
+2. [Arquivos sem tags](http://doc.php.net/revcheck.php?p=misstags&lang=pt_br): Arquivos traduzidos mas que a ausência de tags de tradução (ver abaixo) impedem acompanhar a sincronia.
 
-3. [Not in EN tree](http://doc.php.net/revcheck.php?p=oldfiles&lang=pt_BR): Arquivos que existem na tradução mas não original. Provavelmente movidos, ou mesmo a apagar.
+3. [Not in EN tree](http://doc.php.net/revcheck.php?p=oldfiles&lang=pt_br): Arquivos que existem na tradução mas não original. Provavelmente movidos, ou mesmo apagados.
 
-4. [Arquivos não traduzidos](http://doc.php.net/revcheck.php?p=missfiles&lang=pt_BR): Aparecem no manual totalmente em inglês.
+4. [Arquivos não traduzidos](http://doc.php.net/revcheck.php?p=missfiles&lang=pt_br): Aparecem no manual totalmente em inglês.
 
-Os links acima apontam para um ferramental que se encontra ainda desatualizado (Janeiro/2021). Para conseguir uma relação atualizada, execute:
+Os links acima apontam para um ferramental pode ficar desatualizado. Para conseguir uma relação atualizada, execute:
 
 ```
-wget -O revcheck.php https://raw.githubusercontent.com/alfsb/phpdoc/main/revcheck.php
-php revcheck.php pt_BR > revcheck.html
-xdg-open revcheck.html 
+php doc-base/scripts/revcheck.php pt_BR > revcheck.html
+xdg-open revcheck.html
 ```
 
 O processo de tradução em si é bem simples. Arquivos originais e traduzidos tem os mesmos caminhos relativos, mudando apenas a pasta inicial, `en` ou `pt_BR`. No caso de arquivo inexistente na tradução, basta criá-lo. Depois é abrir ambos os arquivos, original e tradução, copiar o XML em inglês e traduzir a parte texto, preservando *tags* e comentários XML.
@@ -164,7 +165,7 @@ Nos **arquivos traduzidos** essa linha deve ser **substituída** por uma linha n
 
 Onde:
 
-* `hhhh`: É o hash **completo** que aparece nas primeiras linhas do arquivo original em inglês.
+* `hhhh`: É o hash **completo** que aparece no `revcheck`.
 * `xxxx`: É o login do tradutor que mexeu por último no arquivo, ou seja, você. Caso possua uma credencial PHP.net é o seu login puro (sem arroba), caso não possua uma credencial preencher com `@seu.login.github` (com arroba).
 * `ssss`: É um código de status, conforme abaixo.
 * `zzzz,yyyy,xxxx`: Uma relação de todas as pessoas que trabalharam no arquivo, incluindo você. Logins separados por vírgula.
@@ -184,7 +185,7 @@ Basicamente o que você faz é atualizar o texto traduzido, sincronizar o hash d
 Antes fazer um `push` no seu repositório ou enviar um *pull request* ao repositório espelho, é estritamente necessário validar se a alteração não quebra a compilação do manual. Isso é feito através do comando:
 
 ```
-php base/configure.php --with-lang=pt_BR --enable-xml-details
+php doc-base/configure.php --with-lang=pt_BR --enable-xml-details
 ```
 
 Caso tenha definido o arquivo `conf.sh` acima, basta executá-lo. E daí vem a segunda regra geral: **Antes de gerar o patch atualize e valide.**
@@ -199,10 +200,10 @@ Ou o que é mais fácil de lembrar: **Sempre execute o `./conf.sh`, ao começar 
 
 Após realizar as alterações desejadas, execute um `git status` para verificar a lista de arquivos modificados, ver se não teve alguma coisa inesperadamente alterada.
 
-Todos os arquivos ou alterações que quiser enviar *devem* ser acrescentados no commit (mesmo em arquivos pré-existentes), ou seja, é preciso fazer o `git add` em todos os arquivos, assim:
+Todos os arquivos ou alterações que quiser enviar *devem* ser acrescentados no commit (mesmo em arquivos pré-existentes), ou seja, é preciso fazer o `git add` em todos os arquivos alterados ou criados, assim:
 
 ```
-git add caminho/arquivo.xml
+git add dir/dir/nome.xml
 ```
 
 Para fechar um pacote de alterações no seu repositório local, rode um
@@ -211,7 +212,7 @@ Para fechar um pacote de alterações no seu repositório local, rode um
 git commit -m "MESSAGE"
 ```
 
-sendo `MESSAGE` um resumo das suas alterações, em inglês. Pode ser um simples `Update translation.`. No Guia há uma descrição de como escrever mensagens melhores, que inclusive disparam comandos automatizados.
+sendo que `MESSAGE` contenha um resumo das suas alterações, em inglês. Pode ser um simples `Update translation.` no caso de atualizações. No Guia principal há uma descrição de como escrever mensagens melhores, que inclusive disparam comandos automatizados.
 
 É preciso ainda enviar o commit local ao seu repositório GitHub. Para tanto execute um:
 
