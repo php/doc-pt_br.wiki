@@ -149,12 +149,12 @@ O processo de tradução em si é bem simples. Arquivos originais e traduzidos t
 
 **Dica 2:** Tente preservar a [quantidade linhas igual entre os dois arquivos, além de manter as tags estruturais nas mesmas linhas entre original e tradução](https://github.com/php/doc-pt_br/wiki/Guia-de-edi%C3%A7%C3%A3o-do-manual#comprimentos-de-linha). Isso fará muita diferença depois, na hora de atualizar as traduções. É muito mais fácil detectar o que é preciso atualizar quando essa “compatibilidade estrutural” é preservada.
 
-**Sempre** que terminar uma tradução ou atualização, não se esqueça de **sincronizar a tag de revisão**, conforme explicado o formato explicado a seguir:
+### Passo 3: Atualizar a tag de revisão
 
-Nos **originais** a linha pode ocorrer bem no começo do arquivo, com o seguinte formato:
+Nos arquivos **originais** podem conter uma linha bem no começo do arquivo, com o seguinte formato:
 
 ```
-<!-- $Revision:$ -->
+<!-- $Revision: ...
 ```
 
 Nos **arquivos traduzidos** essa linha deve ser **substituída** por uma linha no formato:
@@ -184,7 +184,7 @@ Pode ocorrer do arquivo original não conter uma linha com `<!-- $Revision:$ -->
 
 **Observação:** Os scripts de monitoração das traduções utilizam expressões regulares bem simples para ler a tag de revisão, então os espaços, ordem e formato geral das tags precisam ser exatamente como nos exemplos acima. De outra forma o script não rastreia corretamente as traduções.
 
-### Passo 3: Validar a consistência do manual
+### Passo 4: Validar a consistência do manual
 
 Antes de fazer um `push` no seu repositório ou enviar um *pull request* ao repositório espelho, é estritamente necessário validar se a alteração não quebra a compilação do manual. Isso é feito através do comando:
 
@@ -200,7 +200,7 @@ Ou o que é mais fácil de lembrar: **Sempre execute o `./conf.sh`, ao começar 
 
 **Observação 2:** Existe uma maneira de [visualizar suas alterações localmente](http://doc.php.net/tutorial/local-setup.php), sem esperar a publicação no site oficial. Mas isso também exige a instalação de um *toolchain* bem mais complicado. É bem possível conviver só validando o manual localmente, e revisar o resultado visual direto no servidor [http://docs.php.net/manual/pt_BR/](http://docs.php.net/manual/pt_BR/), um mirror que é atualizado a cada seis horas. Caso a alteração não apareça aqui depois desse tempo, pode ter ocorrido algum problema na compilação automática do manual, e os [logs](http://doc.php.net/logs/) devem ser verificados.
 
-### Passo 4: Envio do seu trabalho
+### Passo 5: Envio do seu trabalho
 
 Após realizar as alterações desejadas, execute um `git status` para verificar a lista de arquivos modificados, e ver se não teve alguma coisa inesperadamente alterada.
 
