@@ -1,10 +1,10 @@
 ## Introdução
 
-Este roteiro é destinado àqueles que querem contribuir com o manual do PHP utilizando o `git` em linha de comando. É especificamente destinado que preferem esse ambiente em particular, mas também àqueles que pretendem se tornar tradutores permanentes do manual.
+Este roteiro é destinado àqueles que querem contribuir com o manual do PHP utilizando o `git` em linha de comando. É especificamente destinado aos que preferem esse ambiente em particular, mas também àqueles que pretendem se tornar tradutores permanentes do manual.
 
 Para contribuições esporádicas ou sem instalação de ferramentas veja o roteiro de como realizar contribuições pela [interface web do GitHub](https://github.com/php/doc-pt_br/wiki/Roteiro-GitHub).
 
-> **AVISO:**: Boa parte dos comandos `git` abaixo não foram revisados, e usam um fluxograma adaptado de várias fontes. Caso você seja um usuário proficiente do `git`, solicitados a revisão e contribuição dos comandos abaixo, de forma que sejam incentivados o uso de poucos scripts padronizados (um `conf.sh` que somente baixa dados e roda o teste, `push.sh` que squasha e realiza o push e `wipe.sh` para apagar alterações locais e fazer o rebase).
+> **AVISO:**: Boa parte dos comandos `git` abaixo não foram revisados, e usam um fluxograma adaptado de várias fontes. Caso você seja um usuário proficiente do `git`, solicitados a revisão e contribuição dos comandos abaixo, de forma que sejam incentivados o uso de poucos scripts padronizados (um `conf.sh` que somente baixa dados e roda o teste, `push.sh` que squash+push, e `wipe.sh` para apagar alterações locais e fazer um rebase).
 
 ## Procedimento geral
 
@@ -19,7 +19,7 @@ Embora seja possível utilizar ambientes Windows e outros para traduzir o manual
 
 ### Passo Zero: *Fork* e obtendo os fontes
 
-Os fontes oficiais são gerenciados nos [repositórios GitHub oficiais](https://github.com/php/). Autores e tradutores com acesso podem operar contra o repositório oficinal diretamente. Para utilizar esse roteiro sem acesso (o caso mais comum), é preciso ir no repositório `doc-pt_br` e realizar um [*fork*](https://github.com/php/doc-pt_br/fork).
+Os fontes oficiais são gerenciados nos [repositórios GitHub oficiais](https://github.com/php/). Autores e tradutores com acesso podem operar contra o repositório oficial diretamente. Para utilizar esse roteiro sem acesso (o caso mais comum), é preciso ir no repositório `doc-pt_br` e realizar um [*fork*](https://github.com/php/doc-pt_br/fork).
 
 É necessário também que o `git` em linha de comando esteja instalado no computador. Num terminal, verifique a instalação:
 
@@ -81,7 +81,7 @@ No ramo master
 nada a submeter, diretório de trabalho vazio
 ```
 
-Apesar da mensagem "vazio", isso é sinal que deu tudo certo. Os passos acima serão feitos uma única vez. O precedimento normal é uma repetição dos passos seguintes.
+Apesar da mensagem "vazio", isso é sinal que deu tudo certo. Os passos acima serão feitos uma única vez. O procedimento normal é uma repetição dos passos seguintes.
 
 ### Passo 1: Atualizando os fontes
 
@@ -143,7 +143,7 @@ php doc-base/scripts/revcheck.php pt_BR > revcheck.html
 xdg-open revcheck.html
 ```
 
-O processo de tradução em si é bem simples. Arquivos originais e traduzidos tem os mesmos caminhos relativos, mudando apenas a pasta inicial, `en` ou `pt_BR`. No caso de arquivo inexistente na tradução, basta criá-lo. Depois é abrir ambos os arquivos, original e tradução, copiar o XML em inglês e traduzir a parte texto, preservando *tags* e comentários XML.
+O processo de tradução em si é bem simples. Arquivos originais e traduzidos têm os mesmos caminhos relativos, mudando apenas a pasta inicial, `en` ou `pt_BR`. No caso de arquivo inexistente na tradução, basta criá-lo. Depois é abrir ambos os arquivos, original e tradução, copiar o XML em inglês e traduzir a parte texto, preservando *tags* e comentários XML.
 
 **Dica 1:** Veja como [configurar um editor de texto simples](https://github.com/php/doc-pt_br/wiki/Editores-de-texto), que permita abrir os arquivos lado a lado ou que permitam alternar abas rapidamente via teclado. Abrir arquivos lado a lado ajuda na hora de novas traduções, e o rápido alternar abas permite descobrir alterações estruturais "no olho".
 
@@ -151,10 +151,10 @@ O processo de tradução em si é bem simples. Arquivos originais e traduzidos t
 
 **Sempre** que terminar uma tradução ou atualização, não se esqueça de **sincronizar a tag de revisão**, conforme explicado o formato explicado a seguir:
 
-Nos **originais** a linha tem o seguinte formato:
+Nos **originais** a linha pode ocorrer bem no começo do arquivo, com o seguinte formato:
 
 ```
-<!-- $Revision: hhhh $ -->
+<!-- $Revision:$ -->
 ```
 
 Nos **arquivos traduzidos** essa linha deve ser **substituída** por uma linha no formato:
@@ -166,23 +166,27 @@ Nos **arquivos traduzidos** essa linha deve ser **substituída** por uma linha n
 Onde:
 
 * `hhhh`: É o hash **completo** que aparece no `revcheck`.
-* `xxxx`: É o login do tradutor que mexeu por último no arquivo, ou seja, você. Caso possua uma credencial PHP.net é o seu login puro (sem arroba), caso não possua uma credencial preencher com `@seu.login.github` (com arroba).
+* `xxxx`: É o login do tradutor que mexeu por último no arquivo, ou seja, você. Caso possua uma credencial PHP.net é o seu login puro (sem arroba), caso não possua uma credencial então informe aqui`@seu.login.github` (incluindo o arroba).
 * `ssss`: É um código de status, conforme abaixo.
 * `zzzz,yyyy,xxxx`: Uma relação de todas as pessoas que trabalharam no arquivo, incluindo você. Logins separados por vírgula.
 
 Os valores previstos para o Status são:
 
 * `ready`: Significa que a tradução está pronta.
-* `revision`: Significa que a tradução está pronta, mas que o tradutor solicita que outra pessoa revise.
+* `rev`: Significa que a tradução está pronta, mas que o tradutor solicita que outra pessoa revise.
 * `wip`: Sigla de *work in progress*, uma tradução que está no meio do caminho. Entre em contato *maintainer* do arquivo ou discuta a situação na lista, caso encontre um arquivo ainda `wip` depois de muito tempo.
 
-Basicamente o que você faz é atualizar o texto traduzido, sincronizar o hash da tradução a partir do hash no arquivo original, inserir seu login em `Maintainer:` e acrescentar seu login na lista `CREDITS:`.
+Basicamente o que você faz é atualizar o texto traduzido, sincronizar o hash da tradução a partir do hash informado no `revcheck.php`, acrescentar seu login na lista `CREDITS:`.
 
-**Observação:** Os scripts de monitoração das traduções utilizam expressões regulares bem simples para ler a tag de revisão, então os espaços, ordem e formato geral das tags precisam ser exatamente como nos exemplos acima. De outra forma o script não rastreará corretamente as traduções.
+Você pode também preencher seu login em `Maintainer:`, caso queira puxar para si a responsabilidade de manter o arquivo atualizado. Tome o cuidado de verificar se o nome do `Maintainer` anterior está na lista de `CREDITS`, e se não tiver, acrescente-o também, antes do seu.
+
+Pode ocorrer do arquivo original não conter uma linha com `<!-- $Revision:$ -->`. Nesses casos, as tags `EN-Revision` e `CREDITS:` devem ser colocas ao final da primeira linha.
+
+**Observação:** Os scripts de monitoração das traduções utilizam expressões regulares bem simples para ler a tag de revisão, então os espaços, ordem e formato geral das tags precisam ser exatamente como nos exemplos acima. De outra forma o script não rastreia corretamente as traduções.
 
 ### Passo 3: Validar a consistência do manual
 
-Antes fazer um `push` no seu repositório ou enviar um *pull request* ao repositório espelho, é estritamente necessário validar se a alteração não quebra a compilação do manual. Isso é feito através do comando:
+Antes de fazer um `push` no seu repositório ou enviar um *pull request* ao repositório espelho, é estritamente necessário validar se a alteração não quebra a compilação do manual. Isso é feito através do comando:
 
 ```
 php doc-base/configure.php --with-lang=pt_BR --enable-xml-details
@@ -198,7 +202,7 @@ Ou o que é mais fácil de lembrar: **Sempre execute o `./conf.sh`, ao começar 
 
 ### Passo 4: Envio do seu trabalho
 
-Após realizar as alterações desejadas, execute um `git status` para verificar a lista de arquivos modificados, ver se não teve alguma coisa inesperadamente alterada.
+Após realizar as alterações desejadas, execute um `git status` para verificar a lista de arquivos modificados, e ver se não teve alguma coisa inesperadamente alterada.
 
 Todos os arquivos ou alterações que quiser enviar *devem* ser acrescentados no commit (mesmo em arquivos pré-existentes), ou seja, é preciso fazer o `git add` em todos os arquivos alterados ou criados, assim:
 
