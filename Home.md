@@ -4,9 +4,9 @@ Olá, e seja bem vindo!
 
 Caso tenha encontrado algum problema na tradução, ou um arquivo desatualizado, você pode realizar alterações diretamente do seu navegador através de um *fork* e *pull requests* [deste projeto](https://github.com/php/doc-pt_br/wiki/Roteiro-GitHub).
 
-Para participar ativamente da tradução, se inscreva para a [lista de discussão oficial](https://github.com/php/doc-pt_br/wiki/Guia-de-edi%C3%A7%C3%A3o-do-manual#entrando-para-a-equipe). Se apresente, e comece a enviar *patchs* e traduções. A prioridade está descrita na [Situação atual](https://github.com/php/doc-pt_br/wiki/Situa%C3%A7%C3%A3o-atual). E não se esqueça de sempre atualizar a [Tag de revisão](https://github.com/php/doc-pt_br/wiki/Tag-de-revis%C3%A3o).
-
 O processo completo é descrito no [Guia de edição do manual](https://github.com/php/doc-pt_br/wiki/Guia-de-edi%C3%A7%C3%A3o-do-manual), leitura mínima para se tornar tradutor oficial.
+
+Para participar ativamente da tradução, se inscreva para a [lista de discussão oficial](https://github.com/php/doc-pt_br/wiki/Guia-de-edi%C3%A7%C3%A3o-do-manual#entrando-para-a-equipe). Se apresente, e comece a enviar *patchs* e traduções. A prioridade está descrita na [Situação atual](https://github.com/php/doc-pt_br/wiki/Situa%C3%A7%C3%A3o-atual). E não se esqueça de sempre atualizar a [Tag de revisão](https://github.com/php/doc-pt_br/wiki/Tag-de-revis%C3%A3o).
 
 ## Roteiros de tradução
 
