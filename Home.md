@@ -2,20 +2,24 @@
 
 Olá, e seja bem vindo!
 
-Caso tenha encontrado algum problema na tradução, ou um arquivo desatualizado, você pode realizar alterações diretamente do seu navegador através de um *fork* e *pull requests* [deste projeto](https://github.com/php/doc-pt_br/wiki/Roteiro-GitHub).
+Caso tenha encontrado algum problema na tradução, ou um arquivo desatualizado, você pode realizar alterações diretamente do seu navegador através de um *fork* e *pull requests* deste projeto (mais detalhes abaixo).
 
-O processo completo é descrito no [Guia de edição do manual](https://github.com/php/doc-pt_br/wiki/Guia-de-edi%C3%A7%C3%A3o-do-manual), leitura mínima para se tornar tradutor oficial.
+Para participar mais ativamente, da mesma forma que os tradutores oficiais, há o longo e detalhado [Guia de edição do manual do PHP](https://github.com/php/doc-pt_br/wiki/Guia-de-edi%C3%A7%C3%A3o-do-manual).
 
-Para participar ativamente da tradução, se inscreva para a [lista de discussão oficial](https://github.com/php/doc-pt_br/wiki/Guia-de-edi%C3%A7%C3%A3o-do-manual#entrando-para-a-equipe). Se apresente, e comece a enviar *patchs* e traduções. A prioridade está descrita na [Situação atual](https://github.com/php/doc-pt_br/wiki/Situa%C3%A7%C3%A3o-atual). E não se esqueça de sempre atualizar a [Tag de revisão](https://github.com/php/doc-pt_br/wiki/Tag-de-revis%C3%A3o).
+As discussões ocorrem via *issues* aqui ou através da [lista de discussão oficial](https://github.com/php/doc-pt_br/wiki/Guia-de-edi%C3%A7%C3%A3o-do-manual#entrando-para-a-equipe).
+
+Os arquivos desatualizados são prioridade, e podem ser conferidos na [Situação atual](https://github.com/php/doc-pt_br/wiki/Situa%C3%A7%C3%A3o-atual). Ao traduzir um arquivo, é importante também atualizar a [Tag de revisão](https://github.com/php/doc-pt_br/wiki/Tag-de-revis%C3%A3o).
 
 ## Roteiros de tradução
 
-Há dois procedimentos disponíveis, a saber.
+Há várias maneiras de contribuir com o manual, a saber.
 
-* A interface GitHub, toda online. Ver o [Roteiro GitHub](https://github.com/php/doc-pt_br/wiki/Roteiro-GitHub).
+* O procedimento comum de *fork* e *pull request* do GitHub. Ver [Roteiro GitHub](https://github.com/php/doc-pt_br/wiki/Roteiro-GitHub) se precisar de detalhes;
 
-* Git em linha de comando, mais o ferramental oficial da tradução, que permite realizar alterações estruturais e também realizar a compilação local do manual, e assim detectar erros e gerar estatísticas. Ver o [Roteiro Git](https://github.com/php/doc-pt_br/wiki/Roteiro-Git).
+* Um procedimento semelhante, mas em linha de comando, mais parecido com o ferramental oficial da tradução, que permite realizar a compilação local do manual, detectar erros e gerar estatísticas. Ver o [Roteiro Git](https://github.com/php/doc-pt_br/wiki/Roteiro-Git).
 
-Estas opções estão listadas em ordem de facilidade de começar. A primeira opção permite realizar traduções direto do navegador mas não fornecem ferramental de verificação. A última opção, que utiliza linha de comando, exige maior conhecimento e instalação de ambiente, sendo mais facilmente montado e mantido em ambientes Linux. Apesar da complicação a mais, é o mínimo para quem quer trabalhar na tradução oficialmente.
+* O procedimento oficial, direto, utilizado por editores e tradutores do manual, e detalhado no [Guia de edição do manual do PHP](https://github.com/php/doc-pt_br/wiki/Guia-de-edi%C3%A7%C3%A3o-do-manual).
 
-O ambiente GitHub permite participar da tradução **sem** uma credencial PHP.net. O procedimento para conseguir uma credencial, aliás, é começar a traduzir sem uma credencial, enviando *patchs* ou *pull requests* através dos espelhos GitHub. As credenciais podem ser solicitadas depois de alguns meses de envios contínuos.
+Estas opções estão listadas em ordem de facilidade de começar. A primeira opção permite realizar traduções direto do navegador mas não fornecem ferramental de verificação. As últimas opções, que utilizam linha de comando, exigem maior conhecimento e instalação de ambiente, sendo mais facilmente montado e mantido em ambientes Linux. Apesar da complicação a mais, é o necessário para trabalhar ma tradução com maior frequência.
+
+As primeiras opções permitem participar da tradução **sem** acesso à organização do PHP. O procedimento para conseguir o acesso, aliás, é começar a traduzir sem uma credencial, enviando *patchs* ou *pull requests* através deste projeto. As credenciais podem ser solicitadas depois de alguns meses de envios contínuos.
