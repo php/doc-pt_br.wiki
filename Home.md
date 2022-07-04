@@ -23,3 +23,20 @@ Há várias maneiras de contribuir com o manual, a saber.
 Estas opções estão listadas em ordem de facilidade de começar. A primeira opção permite realizar traduções direto do navegador mas não fornecem ferramental de verificação. As últimas opções, que utilizam linha de comando, exigem maior conhecimento e instalação de ambiente, sendo mais facilmente montado e mantido em ambientes Linux. Apesar da complicação a mais, é o necessário para trabalhar ma tradução com maior frequência.
 
 As primeiras opções permitem participar da tradução **sem** acesso à organização do PHP. O procedimento para conseguir o acesso, aliás, é começar a traduzir sem uma credencial, enviando *patchs* ou *pull requests* através deste projeto. As credenciais podem ser solicitadas depois de alguns meses de envios contínuos.
+
+## TL;DR
+
+Pequenas correções e ajustes:
+
+1. Faça um fork do projeto [php/doc-pt_br](https://github.com/php/doc-pt_br);
+2. Altera o arquivo diretamente do seu fork;
+3. Faça um [pull request](https://docs.github.com/pt/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork) dessas alterações.
+
+Ou para trabalhar com arquivos locais:
+
+1. Faça um fork do projeto [php/doc-pt_br](https://github.com/php/doc-pt_br);
+2. Clone o fork na sua máquina;
+3. Configure o [remote upstream](https://docs.github.com/pt/pull-requests/collaborating-with-pull-requests/working-with-forks/configuring-a-remote-for-a-fork);
+4. [Sincronize](https://docs.github.com/pt/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork) o upstream antes de começar um alteração;
+5. Faça alterações no seu fork. [Tag de revisão é importante.](https://github.com/php/doc-pt_br/wiki/Tag-de-revis%C3%A3o)  Commit e push.
+6. Faça um [pull request](https://docs.github.com/pt/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork) dessas alterações.
