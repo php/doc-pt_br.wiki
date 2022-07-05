@@ -40,3 +40,7 @@ Ou para trabalhar com arquivos locais:
 4. [Sincronize](https://docs.github.com/pt/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork) o upstream antes de começar um alteração;
 5. Faça alterações no seu fork. [Tag de revisão é importante.](https://github.com/php/doc-pt_br/wiki/Tag-de-revis%C3%A3o)  Commit e push.
 6. Faça um [pull request](https://docs.github.com/pt/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork) dessas alterações.
+
+## Em vídeo!
+
+As vezes uma imagem vale mais que mil palavras. Um vídeo, então, muito mais. Tanto para incentivar, tanto para esclarecer, alguns vídeos do processo e do dia a dia da tradução: https://www.twitch.tv/alfsb/videos
