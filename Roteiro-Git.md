@@ -88,14 +88,16 @@ Apesar da mensagem "vazio", isso é sinal que deu tudo certo. Os passos acima se
 Para trabalhar a partir dos fontes mais atuais possíveis, sempre comece o dia com a sequência a partir do seu diretório `phpdoc`:
 
 ```
-(cd base; git pull)
-(cd en;   git pull)
-
+#!/bin/bash
+(cd doc-base; git pull)
+(cd en;       git pull)
 cd pt_BR
 git fetch upstream
 git checkout master
 git merge upstream/master -m "Upstream merge."
+git status
 cd ..
+php doc-base/configure.php --with-lang=pt_BR --enable-xml-details
 ```
 
 Isso vai atualizar todos os repositórios git e baixar no seu fork quaisquer alterações realizadas no repositório espelho. Após atualizar é interessante também executar o seguinte:
