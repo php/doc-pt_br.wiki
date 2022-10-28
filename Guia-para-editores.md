@@ -1,4 +1,4 @@
-Os autores e tradutores oficiais, que possuam privilégios de escrita nos repositórios GutHub oficiais podem realizar os procedimentos diretamente contra os repositórios. Segue uma compilação de procedimentos para esse grupo.
+Os autores e tradutores oficiais, que possuam privilégios de escrita nos repositórios GitHub oficiais podem realizar os procedimentos diretamente contra os repositórios. Segue uma compilação de procedimentos para esse grupo.
 
 1. A autenticação com os repositórios GitHub oficiais se dá inteiramente por conexões criptografadas. Você deve depositar [sua chave SSH pública](https://git-scm.com/book/en/v2/Git-on-the-Server-Generating-Your-SSH-Public-Key) (na forma do arquivo `id_rsa.pub`) em [seu perfil no GitHub](https://docs.github.com/pt/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).
 
@@ -14,9 +14,9 @@ git clone git@github.com:php/doc-pt_br.git  pt_BR
 
 3. O desenvolvimento da documentação ocorre basicamente no ramo principal, de forma que um simples `git push` é suficiente para publicar as atualizações. Nada impede que você trabalhe em branchs no ambiente local, branchs esses abandonados logo após um `push`. Mas aí fica a solicitação de squashar os commits locais, realizando pushs mais atômicos.
 
-# Aplicação de pull requests
+# Teste pull requests
 
-A aplicação de pull requests envolve um ambiente local sem alterações. Fica a sugestão de ter um checkout separado só para realizar esse tipo de serviço:
+Antes da aplicação de pull requests, é necessários testados em ambiente local, sem outras alterações. Fica a sugestão de ter um checkout local, em separado, só para realizar esse tipo de serviço:
 
 ```
 mkdir phpdoc-test-pulls
