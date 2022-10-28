@@ -1,3 +1,0 @@
-- Checar cada link do wiki para ver se está funcionando apropriadamente.
-- Atualizar links para revcheck.php temporário
-- Após publicação do revcheck web oficial, atualizar links para ele.
