@@ -19,7 +19,7 @@ Nos **arquivos traduzidos** essa linha deve ser **substituída** por uma linha n
 Onde:
 
 * `hhhh`: É o hash **completo** que aparece no `revcheck`.
-* `xxxx`: É o login do tradutor que mexeu por último no arquivo, ou seja, você. Caso possua uma credencial PHP.net é o seu login puro (sem arroba), caso não possua uma credencial então informe aqui`@seu.login.github` (incluindo o arroba).
+* `xxxx`: É o apelido do tradutor que mexeu por último no arquivo, ou seja, você. Caso possua uma credencial PHP.net é o seu login, caso não possua uma credencial então informe aqui username no GitHub.
 * `ssss`: É um código de status, conforme abaixo.
 * `zzzz,yyyy,xxxx`: Uma relação de todas as pessoas que trabalharam no arquivo, incluindo você. Logins separados por vírgula.
 
