@@ -91,13 +91,8 @@ Para trabalhar a partir dos fontes mais atuais possíveis, sempre comece o dia c
 #!/bin/bash
 (cd doc-base; git pull)
 (cd en;       git pull)
-cd pt_BR
-git fetch upstream
-git checkout master
-git merge upstream/master -m "Upstream merge."
-git status
-cd ..
-php doc-base/configure.php --with-lang=pt_BR --enable-xml-details
+(cd pt_BR;    git pull)
+(cd pt_BR;    git status)
 ```
 
 Isso vai atualizar todos os repositórios git e baixar no seu fork quaisquer alterações realizadas no repositório espelho. Após atualizar é interessante também executar o seguinte:
@@ -111,14 +106,11 @@ Esse script verifica a integridade dos fontes XML. Está tudo bem se no final ap
 Para facilitar, você pode criar um script `bash` que faça tudo isso. Crie um arquivo chamado `conf.sh` com o seguinte conteúdo:
 
 ```
-(cd base;  git pull)
-(cd en;    git pull)
-cd pt_BR
-git fetch upstream
-git checkout master
-git merge upstream/master -m "Upstream merge."
-git status
-cd ..
+#!/bin/bash
+(cd doc-base; git pull)
+(cd en;       git pull)
+(cd pt_BR;    git pull)
+(cd pt_BR;    git status)
 php doc-base/configure.php --with-lang=pt_BR --enable-xml-details
 ```
 
