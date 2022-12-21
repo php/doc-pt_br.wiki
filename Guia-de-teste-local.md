@@ -48,10 +48,12 @@ O fluxo, em grande resumo:
 
 1. `./conf.sh`
 2. `./test.sh [pr-number]`
-3. Merge diretamente no GitHub
-4. `./wipe.sh`
+3. `./wipe.sh`
+4. Merge diretamente no GitHub
 
 E é isso.
+
+**Atenção:** O `wipe.sh` é extremamente agressivo. Ele descartará quaisquer alterações locais, para criar ou recriar um ambiente mais próximo do repositório no servidor.
 
 ### `conf.sh`
 
@@ -106,13 +108,15 @@ if [[ $# -ne 1 ]]; then
     exit 1
 fi
 
-source wipe.sh
+#source wipe.sh
 
 rm patch.txt
 wget "https://patch-diff.githubusercontent.com/raw/php/doc-pt_br/pull/$1.diff" -O patch.txt
 
+
 if ! $(cd pt_BR; git apply --check ../patch.txt); then
 
+    #(cd pt_BR; git apply --verbose --reject ../patch.txt;)
     (cd pt_BR; git apply --verbose ../patch.txt;)
 
 else
@@ -132,7 +136,12 @@ fi
 
 ### `push.sh`
 ```
-(cd pt_BR; git commit -a --template ../messg.txt)
+if [ $# -eq 0 ]
+then msg='Update translation.';
+else msg=$1;
+fi
+
+(cd pt_BR; git commit -a -m "\"$msg\"")
 (cd pt_BR; git push)
 (cd pt_BR; git status)
 ```
@@ -140,6 +149,16 @@ fi
 
 ### `wipe.sh`
 ```
+(cd pt_BR; git clean -f -d)
 (cd pt_BR; git checkout .)
+
+(cd pt_BR; git reset  --hard )
+(cd pt_BR; git pull --rebase )
+(cd pt_BR; git rebase --skip )
+
+(cd doc-base; git pull)
+(cd en;       git pull)
+(cd pt_BR;    git pull)
+
 (cd pt_BR; git status)
 ```
