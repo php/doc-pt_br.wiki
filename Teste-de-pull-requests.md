@@ -1,48 +1,24 @@
-Os autores e tradutores oficiais, que possuam privilégios de escrita nos repositórios GitHub oficiais podem realizar os procedimentos diretamente contra os repositórios. Segue uma compilação de procedimentos para esse grupo.
+Para realizar testes de *pull requests* enviados, uma série de scripts foram desenvolvidos para facilitar esse procedimento corriqueiro.
 
-1. A autenticação com os repositórios GitHub oficiais se dá inteiramente por conexões criptografadas. Você deve depositar [sua chave SSH pública](https://git-scm.com/book/en/v2/Git-on-the-Server-Generating-Your-SSH-Public-Key) (na forma do arquivo `id_rsa.pub`) em [seu perfil no GitHub](https://docs.github.com/pt/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).
-
-2. O clone deve ser realizado diretamente pelo protocolo nativo git, deixando a opção do acesso por `https://` somente se necessário:
+Testes não precisam de credenciais, e para evitar problemas outros, é melhor realizar os testes um em checkout exclusivo para isso:
 
 ```
-mkdir phpdoc
-cd phpdoc
+mkdir phpdoc-prtests
+cd phpdoc-prtests
 git clone git@github.com:php/doc-base.git   doc-base
 git clone git@github.com:php/doc-en.git     en
 git clone git@github.com:php/doc-pt_br.git  pt_BR
 ```
 
-3. O desenvolvimento da documentação ocorre basicamente no ramo principal, de forma que um simples `git push` é suficiente para publicar as atualizações. Nada impede que você trabalhe em branchs no ambiente local, branchs esses abandonados logo após um `push`. Mas aí fica a solicitação de squashar os commits locais, realizando pushs mais atômicos.
-
-# Teste pull requests
-
-Antes da aplicação de pull requests, é necessários testados em ambiente local, sem outras alterações. Fica a sugestão de ter um checkout local, em separado, só para realizar esse tipo de serviço:
-
-```
-mkdir phpdoc-test-pulls
-cd phpdoc-test-pulls
-git clone git@github.com:php/doc-base.git   doc-base
-git clone git@github.com:php/doc-en.git     en
-git clone git@github.com:php/doc-pt_br.git  pt_BR
-```
-
-O workflow seguinte, utilizando os utilitários abaixo, que cobrem todo o fluxo.
+O procedimento é o seguinte, que utiliza os scripts abaixo:
 
 1. Primeiro deve-se atualizar e conferir se o repositório oficial está compilando corretamente: `./conf.sh`.
 
 2. Em caso de problemas de IDs inexistentes, o `find.sh` pode ajudar a procurar textos em todos os diretórios, original e traduções, assim como o `open.sh` ajuda a abrir original e tradução simultaneamente a partir de um único caminho relativo.
 
-3. Com o `./conf.sh` passando sem problemas, deve-se baixar e aplicar o patch com o `./test.sh [pr-number]`. Esse script prepara também a mensagem de commit e testa a compilação do manual após a aplicação do patch.
+3. Se o gatinho aparecer, tudo está bem para realizar o teste do pull request. Para tanto, deve executar `./test.sh [pr-number]`.
 
-4. Com tudo perfeitamente funcionando, hora de enviar as alterações. Realize o merge diretamente pela interface do GitHub e após isso rode um `./wipe.sh` para restabelecer o repositório de testes ao seu estado original.
-
-Alternativamente, se você precisar realizar uma alteração diretamente, sem passar por um pull request, pode realizar as alterações e então realizar o push diretamente. O `push.sh` abaixo ilustra esse processo.
-
-Os comandos de `commit` vão abrir um editor de texto para edição da mensagem do commit, utilizando o editor padrão de texto do seu sistema operacional, normalmente o `vim`. Se você nunca ouviu falar do [Vim](https://www.vim.org/), fica a sugestão de executar o comando a seguir para alterar para um editor mais simples:
-
-```
-git config --global core.editor "nano"
-```
+4. Se o gatinho aparecer novamente, então o manual está compilando. Para enviar as alterações, realize o merge diretamente pela interface do GitHub e após isso rode um `./wipe.sh` para restabelecer o repositório de testes ao seu estado original.
 
 O fluxo, em grande resumo:
 
@@ -113,7 +89,6 @@ fi
 rm patch.txt
 wget "https://patch-diff.githubusercontent.com/raw/php/doc-pt_br/pull/$1.diff" -O patch.txt
 
-
 if ! $(cd pt_BR; git apply --check ../patch.txt); then
 
     #(cd pt_BR; git apply --verbose --reject ../patch.txt;)
@@ -145,7 +120,6 @@ fi
 (cd pt_BR; git push)
 (cd pt_BR; git status)
 ```
-
 
 ### `wipe.sh`
 ```
