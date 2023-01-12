@@ -90,7 +90,12 @@ git clone https://github.com/php/doc-base.git  doc-base
 git clone https://github.com/php/doc-en.git    en
 git clone https://github.com/php/doc-pt_br.git pt_BR
 php doc-base/configure.php --with-lang=pt_BR
+
+php doc-base/scripts/revcheck.php pt_BR > revcheck.html
+nohup xdg-open revcheck.html </dev/null >/dev/null 2>&1 &
 ```
+
+Os últimos dois comandos geram uma versão da [Situação Atual](https://github.com/php/doc-pt_br/wiki/Situa%C3%A7%C3%A3o-atual), para você poder acompanhar a questão mais rapidamente, e podem ser executados repetidamente.
 
 ## Estrutura de arquivos
 
