@@ -24,23 +24,59 @@ Estas opções estão listadas em ordem de facilidade de começar. A primeira op
 
 As primeiras opções permitem participar da tradução **sem** acesso à organização do PHP. O procedimento para conseguir o acesso, aliás, é começar a traduzir sem uma credencial, enviando *patchs* ou *pull requests* através deste projeto. As credenciais podem ser solicitadas depois de alguns meses de envios contínuos.
 
-## TL;DR
+## Super resumido
 
-Pequenas correções e ajustes:
+Pequenas correções e ajustes usando GitHub:
 
 1. Faça um fork do projeto [php/doc-pt_br](https://github.com/php/doc-pt_br);
-2. Altera o arquivo diretamente do seu fork;
+2. Altere o arquivo no seu fork, diretamente pelo navegador mesmo;
 3. Faça um [pull request](https://docs.github.com/pt/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork) dessas alterações.
 
 Ou para trabalhar com arquivos locais:
 
 1. Faça um fork do projeto [php/doc-pt_br](https://github.com/php/doc-pt_br);
 2. Clone o fork na sua máquina;
-3. Configure o [remote upstream](https://docs.github.com/pt/pull-requests/collaborating-with-pull-requests/working-with-forks/configuring-a-remote-for-a-fork);
+3. Configure o [remote upstream](https://docs.github.com/pt/pull-requests/collaborating-with-pull-requests/working-with-forks/configuring-a-remote-repository-for-a-fork);
 4. [Sincronize](https://docs.github.com/pt/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork) o upstream antes de começar um alteração;
 5. Faça alterações no seu fork. [Tag de revisão é importante.](https://github.com/php/doc-pt_br/wiki/Tag-de-revis%C3%A3o)  Commit e push.
 6. Faça um [pull request](https://docs.github.com/pt/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork) dessas alterações.
 
+Ou ainda a versão script:
+
+Setup inicial:
+
+```
+# Seu nome de usuário aqui:
+GU="seu_user_github_aqui"
+
+mkdir phpdoc
+cd phpdoc
+git clone git@github.com:php/doc-base.git   doc-base
+git clone git@github.com:php/doc-en.git     en
+git clone git@github.com:$GU/doc-pt_br.git  pt_BR
+
+cd pt_BR
+git remote add upstream git@github.com:php/doc-pt_br.git
+cd ..
+```
+
+Toda ver que iniciar ou terminar uma tradução:
+
+```
+(cd pt_BR;    git fetch upstream)
+
+(cd doc-base; git pull)
+(cd en;       git pull)
+(cd pt_BR;    git pull)
+
+php doc-base/scripts/revcheck.php pt_BR > revcheck.html
+xdg-open revcheck.html
+
+php doc-base/configure.php --with-lang=pt_BR --enable-xml-details
+
+(cd pt_BR; git status)
+```
+
 ## Em vídeo!
 
-As vezes uma imagem vale mais que mil palavras. Um vídeo, então, muito mais. Tanto para incentivar, tanto para esclarecer, alguns vídeos do processo e do dia a dia da tradução: https://www.twitch.tv/alfsb/videos
+TODO
