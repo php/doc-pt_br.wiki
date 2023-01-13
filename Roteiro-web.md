@@ -44,3 +44,11 @@ O que fazer agora? Trabalhar na próxima alteração!
 
 **Importante:** É preciso sincronizar seu *fork* de quando em quanto. Isso é importante no caso de for começar uma nova tradução e seu *fork* estiver atrás do repositório oficial. Isso é indicado no seu repositório quando aparece a seguinte mensagem na aba `Code`:
 
+![image](https://user-images.githubusercontent.com/10078152/212377894-9c48b054-b6b4-4726-8eaa-517b7c7531c8.png)
+
+Na mesma linha da mensagem, é possível encontrar a opção `Sync fork`. Basta clicar aqui e seguir as opções para sincronizar o seu *fork*.
+
+![image](https://user-images.githubusercontent.com/10078152/212378315-a11ec309-518b-4f9d-acba-03d89830d530.png)
+
+Tenha algum cuidado com as opções `Discard`, que elas efetivamente apagam alguma alteração que você tenha feito localmente, sem considerar se as mesmas estão ou não no repositório oficial.
+
