@@ -2,9 +2,9 @@
 
 Este roteiro é destinado àqueles que querem contribuir com o manual do PHP utilizando o `git` em linha de comando. É especificamente destinado aos que preferem esse ambiente em particular, mas também àqueles que pretendem se tornar tradutores permanentes do manual.
 
-Para contribuições esporádicas ou sem instalação de ferramentas veja o roteiro de como realizar contribuições pela [interface web do GitHub](https://github.com/php/doc-pt_br/wiki/Roteiro-GitHub).
+Para contribuições esporádicas ou sem instalação de ferramentas veja o roteiro de como realizar contribuições pela [interface web do GitHub](https://github.com/php/doc-pt_br/wiki/Roteiro-web).
 
-> **AVISO:**: Boa parte dos comandos `git` abaixo não foram revisados, e usam um fluxograma adaptado de várias fontes. Caso você seja um usuário proficiente do `git`, solicitados a revisão e contribuição dos comandos abaixo, de forma que sejam incentivados o uso de poucos scripts padronizados (um `conf.sh` que somente baixa dados e roda o teste, `push.sh` que squash+push, e `wipe.sh` para apagar alterações locais e fazer um rebase).
+> **AVISO:**: Boa parte dos comandos `git` abaixo não foram revisados, e usam um fluxograma adaptado de várias fontes. Caso você seja um usuário proficiente do `git`, solicitados a revisão e contribuição dos comandos abaixo. Os scripts abaixo tentam superar a questão de falta de familiaridade com o git e outros tantos comandos utilizados em paralelo (um `conf.sh` que somente baixa dados e roda o teste, `push.sh` que squash+push, e `wipe.sh` para apagar alterações locais e fazer um rebase).
 
 ## Procedimento geral
 
@@ -38,15 +38,16 @@ Depois é preciso baixar os fontes uma única vez. Para tanto, execute:
 ```
 # Configurações iniciais
 
-GITHUB_USERNAME=seu_login_github_aqui
-mkdir phpdoc
-cd phpdoc
+GU="seu_login_github_aqui"
 
 # Primeira baixa de arquivos
 
-git clone git@github.com:php/doc-base.git               doc-base
-git clone git@github.com:php/doc-en.git                 en
-git clone git@github.com:php/$GITHUB_USERNAME/doc-pt_br pt_BR
+mkdir phpdoc
+cd phpdoc
+
+git clone git@github.com:php/doc-base.git   doc-base
+git clone git@github.com:php/doc-en.git     en
+git clone git@github.com:php/$GU/doc-pt_br  pt_BR
 
 # Configurando o espelho como uma fonte de atualizações
 
@@ -130,7 +131,7 @@ O manual do PHP é um documento enorme, e trabalho não falta. Você pode escolh
 
 4. [Arquivos não traduzidos](http://doc.php.net/revcheck.php?p=missfiles&lang=pt_br): Aparecem no manual totalmente em inglês.
 
-Os links acima apontam para um ferramental pode ficar desatualizado. Para conseguir uma relação atualizada, execute:
+Os links acima apontam para um ferramental que pode estar desatualizado. Para conseguir uma relação atualizada, execute:
 
 ```
 php doc-base/scripts/revcheck.php pt_BR > revcheck.html
@@ -210,7 +211,7 @@ Para fechar um pacote de alterações no seu repositório local, rode um
 git commit -m "MESSAGE"
 ```
 
-sendo que `MESSAGE` contenha um resumo das suas alterações, em inglês. Pode ser um simples `Update translation.` no caso de atualizações. No Guia principal há uma descrição de como escrever mensagens melhores, que inclusive disparam comandos automatizados.
+sendo que `MESSAGE` contenha um resumo das suas alterações, em inglês. Pode ser um simples `Update translation.` no caso de atualizações. No [guia de edição](https://github.com/php/doc-pt_br/wiki/Guia-de-edi%C3%A7%C3%A3o-do-manual) há uma descrição de como escrever mensagens melhores, que inclusive disparam comandos automatizados.
 
 É preciso ainda enviar o commit local ao seu repositório GitHub. Para tanto execute um:
 
