@@ -2,11 +2,11 @@ Para iniciar com sua contribuição ao manual utilizando a interface web do GitH
 
 #### Cadastro ou login no Github
 
-As funcionalidades ocorrem dentro de uma conta do GitHub. Faça o [login](https://github.com/login) ou [cadastra-se](https://github.com/join).
+As funcionalidades ocorrem dentro de uma conta do GitHub. Faça o [login](https://github.com/login) ou [cadastre-se](https://github.com/join).
 
 #### Fork no projeto de tradução
 
-Vá até a [página principal da tradução](https://github.com/php/doc-pt_br) e click em `Fork`, acima e a direita da página. Isso irá criar uma cópia do repositório sob seu total controle.
+Vá até a [página principal da tradução](https://github.com/php/doc-pt_br) e clique em `Fork`, acima e à direita da página. Isso irá criar uma cópia do repositório sob seu total controle.
 
 ![image](https://user-images.githubusercontent.com/10078152/212372298-ce61286d-45ea-4f15-b155-4eb45f518ce2.png)
 
@@ -18,7 +18,7 @@ Localize o arquivo que deseja alterar a partir da [página de códigos fonte](ht
 
 #### Arquivos não traduzidos
 
-No GitHub da tradução existem so os arquivos já traduzidos. Para acrescentar um novo arquivo, basta clicar em `Add file` > `Create new file`. Será aberta uma tela para informar o caminho completo e o nome do novo arquivo, que deve ser idêntico ao arquivo original.
+No GitHub da tradução existem só os arquivos já traduzidos. Para acrescentar um novo arquivo, basta clicar em `Add file` > `Create new file`. Será aberta uma tela para informar o caminho completo e o nome do novo arquivo, que deve ser idêntico ao arquivo original.
 
 Para criar um arquivo dentro de um diretório novo, basta informar o caminho completo do arquivo, com os nomes de diretórios separados por barra normal (`/`), que a interface fará a criação automaticamente.
 
