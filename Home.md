@@ -2,7 +2,7 @@
 
 Olá, e seja bem vindo!
 
-Caso tenha encontrado algum problema na tradução, ou um arquivo desatualizado, você pode realizar alterações diretamente do seu navegador, aqui, pelo GitHub (ver [roteiro web](https://github.com/php/doc-pt_br/wiki/Roteiro-web)) ou através de um clone git local (ver [roteiro git](https://github.com/php/doc-pt_br/wiki/Roteiro-git))
+Caso tenha encontrado algum problema na tradução, ou um arquivo desatualizado, você pode realizar alterações diretamente do seu navegador, aqui, pelo GitHub (ver [roteiro web](https://github.com/php/doc-pt_br/wiki/Roteiro-web)) ou através de um clone git local (ver [roteiro git](https://github.com/php/doc-pt_br/wiki/Roteiro-git)).
 
 Para participar mais ativamente, da mesma forma que os tradutores oficiais, há o longo e detalhado [guia de edição do manual](https://github.com/php/doc-pt_br/wiki/Guia-de-edi%C3%A7%C3%A3o-do-manual).
 
@@ -26,47 +26,9 @@ As primeiras opções permitem participar da tradução sem acesso à organizaç
 
 ## Resumo
 
-Pequenas correções e ajustes usando GitHub:
+Para realizar alterações pelo navegador, utilize o procedimento normal do GitHub: [fork e pull requests](https://github.com/php/doc-pt_br/wiki/Roteiro-web).
 
-1. Faça um fork do projeto [php/doc-pt_br](https://github.com/php/doc-pt_br);
-2. Altere o arquivo no seu fork, diretamente pelo navegador;
-3. Faça um [pull request](https://github.com/php/doc-pt_br/wiki/Roteiro-git) de suas alterações.
-
-Ou para trabalhar com arquivos locais:
-
-Setup inicial:
-
-```
-# Seu nome de usuário aqui:
-GU="php"
-
-mkdir phpdoc
-cd phpdoc
-git clone git@github.com:php/doc-base.git   doc-base
-git clone git@github.com:php/doc-en.git     en
-git clone git@github.com:$GU/doc-pt_br.git  pt_BR
-
-cd pt_BR
-git remote add upstream git@github.com:php/doc-pt_br.git
-cd ..
-```
-
-Toda vez que iniciar ou terminar uma tradução:
-
-```
-(cd pt_BR;    git fetch upstream)
-
-(cd doc-base; git pull)
-(cd en;       git pull)
-(cd pt_BR;    git pull)
-
-php doc-base/scripts/revcheck.php pt_BR > revcheck.html
-xdg-open revcheck.html
-
-php doc-base/configure.php --with-lang=pt_BR --enable-xml-details
-
-(cd pt_BR; git status)
-```
+E para realizar alterações com mais ferramental, com uma cópia local, são necessários [alguns comandos](https://github.com/php/doc-pt_br/wiki/Roteiro-git).
 
 ## Em vídeo!
 
