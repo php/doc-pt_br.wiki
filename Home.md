@@ -32,13 +32,12 @@ E para realizar alterações com mais ferramental, com uma cópia local, são ne
 
 ## Em vídeo!
 
-a
-<video src='[your URL here](https://user-images.githubusercontent.com/10078152/219960786-f151933b-9f2f-41be-b313-ad85c9ae5775.mp4)' width=180/>
-n
+Para facilitar o entendimento, veja também uma explicação em [vídeo](https://user-images.githubusercontent.com/10078152/219964798-96dcae76-70e1-44d7-95ca-38d340b181c2.webm) desses passos. Infelizmente o vídeo pula o passo de alterar a [tag de revisão](https://github.com/php/doc-pt_br/wiki/Tag-de-revis%C3%A3o).
 
-<video controls src="[movie.webm](https://user-images.githubusercontent.com/10078152/219960786-f151933b-9f2f-41be-b313-ad85c9ae5775.mp4)">versão longa</video>
-
-
-Para facilitar o entendimento, veja também uma explicação em vídeo desses passos, uma [versão longa](https://user-images.githubusercontent.com/10078152/219960786-f151933b-9f2f-41be-b313-ad85c9ae5775.mp4) que entra um pouco mais no detalhe, e uma [versão curta](), que vai mais direto ao ponto.
+<!--
+Para facilitar o entendimento, veja também uma explicação em vídeo desses passos, uma [versão longa](https://user-images.githubusercontent.com/10078152/219964798-96dcae76-70e1-44d7-95ca-38d340b181c2.webm) que entra um pouco mais no detalhe, e uma [versão curta](), que vai mais direto ao ponto.
 
 **Obs:** Na versão longa faltou o passo de alterar a [tag de revisão](https://github.com/php/doc-pt_br/wiki/Tag-de-revis%C3%A3o), que é demonstrada no vídeo curto.
+
+[m](https://user-images.githubusercontent.com/10078152/219960786-f151933b-9f2f-41be-b313-ad85c9ae5775.mp4)
+[w](https://user-images.githubusercontent.com/10078152/219964798-96dcae76-70e1-44d7-95ca-38d340b181c2.webm)
