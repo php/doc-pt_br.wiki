@@ -66,6 +66,12 @@ Caso queira trabalhar com uma tradução, execute também:
 git clone https://github.com/php/doc-{LANG}.git {LANG}
 ```
 
+Estes comandos criarão um diretório chamado `phpdoc`, que você pode mudar para o que desejar. Esse diretório irá conter uma pasta com os fontes em inglês e uma pasta chamada `doc-base`, contendo alguns utilitários.
+
+Caso vá trabalhar exclusivamente com ferramentas online esse passo não é necessário, pois esses arquivos estarão disponíveis nas próprias ferramentas.
+
+A sequência de comandos completa para quem for trabalhar no manual em Português do Brasil está resumida no [roteiro git](https://github.com/php/doc-pt_br/wiki/Roteiro-git).
+
 **Tradução Português do Brasil:** Os comandos, completos, para baixar uma cópia funcional da tradução são os seguintes:
 ```
 mkdir phpdoc
@@ -74,12 +80,6 @@ git clone https://github.com/php/doc-base.git doc-base
 git clone https://github.com/php/doc-en.git   en
 git clone https://github.com/php/doc-pt_br    pt_BR
 ```
-
-Estes comandos criarão um diretório chamado `phpdoc`, que você pode mudar para o que desejar. Esse diretório irá conter uma pasta com os fontes em inglês e uma pasta chamada `doc-base`, contendo alguns utilitários.
-
-Caso vá trabalhar exclusivamente com ferramentas online esse passo não é necessário, pois esses arquivos estarão disponíveis nas próprias ferramentas.
-
-A sequência de comandos completa para quem for trabalhar no manual em Português do Brasil está resumida no [roteiro git](https://github.com/php/doc-pt_br/wiki/Roteiro-git).
 
 ## Estrutura de arquivos
 
