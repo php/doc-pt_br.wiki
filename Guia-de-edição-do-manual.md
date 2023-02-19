@@ -1,5 +1,5 @@
 
-> Essa é uma tradução, com adaptações, do [PHP Manual Contribution Guide](http://doc.php.net/tutorial/). Leitura necessária para quem deseja realizar contribuições maiores ao manual do PHP.
+> Essa é uma tradução, com adaptações, do [PHP Manual Contribution Guide](http://doc.php.net/tutorial/). Caso queira contribuir com os arquivos originais em inglês, deve-se utilizar o manual original.
 
 # Introdução
 
@@ -19,7 +19,7 @@ Entrar para a equipe de Documentação do PHP é um processo simples, mas tem um
 
 ## Coordenação
 
-As comunicações oficiais ocorrem em *mailing lists* ou por issues. Você deve se inscrever e comunicar por elas. Inscreva-se no *mailing* e mande um "olá" para comentar que está interessado em fazer, ou abra um *issue*. Se preferir pode ficar só observando por um tempo, ou ler os arquivos antes, mas não deixe de conversar com a gente.
+As comunicações oficiais ocorrem em *mailing lists* ou por *issues*. Você deve se inscrever e comunicar pelas listas. Inscreva-se no *mailing* e mande um "Olá" para comentar no que está interessado em fazer, ou abra um *issue*. Se preferir pode ficar só observando por um tempo, ou ler os arquivos e *issues* anteriores antes, mas não deixe de conversar com a gente.
 
 ### Para autores
 
@@ -35,7 +35,7 @@ Essa é a principal atividade do manual. E a forma de realizar isso é através 
 
 Caso tenha familiaridade com ferramentas em linha de comando, você pode trabalhar no manual através de uma cópia local, conforme explicado no [roteiro git](https://github.com/php/doc-pt_br/wiki/Roteiro-git).
 
-**Nota da tradução:** Esses dois roteiros práticos acima são os que de fato são utilizados pelos tradutores em Português do Brasil. Tenha isso em mente, mas continue lendo o resto deste guia, pois ele contém várias questões de projeto e estilo, que também devem ser seguidos. Depois de terminar de ler esse guia, escolha um dos roteiros acima, para daí dar os primeiros passos práticos na tradução.
+**Tradução Português do Brasil:** Esses dois roteiros práticos acima são os que de fato são utilizados pelos tradutores em Português do Brasil. Tenha isso em mente, mas continue lendo o resto deste guia, pois ele contém várias questões de projeto e estilo, que também devem ser seguidos. Depois de terminar de ler esse guia, escolha um dos roteiros acima, para daí dar os primeiros passos práticos na tradução.
 
 ## Obtendo acesso direto no repositório oficial
 
@@ -64,6 +64,15 @@ Caso queira trabalhar com uma tradução, execute também:
 
 ```
 git clone https://github.com/php/doc-{LANG}.git {LANG}
+```
+
+**Tradução Português do Brasil:** Os comandos, completos, para baixar uma cópia funcional da tradução são os seguintes:
+```
+mkdir phpdoc
+cd phpdoc
+git clone https://github.com/php/doc-base.git doc-base
+git clone https://github.com/php/doc-en.git   en
+git clone https://github.com/php/doc-pt_br    pt_BR
 ```
 
 Estes comandos criarão um diretório chamado `phpdoc`, que você pode mudar para o que desejar. Esse diretório irá conter uma pasta com os fontes em inglês e uma pasta chamada `doc-base`, contendo alguns utilitários.
@@ -127,13 +136,13 @@ Quando for editar os fontes do manual, você tem de lembrar de algumas coisas:
 
 Abra os arquivos e altere o texto. Simples assim.
 
-Arquivos em inglês tem uma [tag de revisão](https://github.com/php/doc-pt_br/wiki/Tag-de-revis%C3%A3o) fixa, que não precisa de alteração. Arquivos traduzidos tem uma [tag de revisão e créditos](https://github.com/php/doc-pt_br/wiki/Tag-de-revis%C3%A3o) que precisa ser alterada quando arquivos são sincronizados com o original em inglês.
+Arquivos em inglês tem uma [tag de revisão](https://github.com/php/doc-pt_br/wiki/Tag-de-revis%C3%A3o) fixa, que não precisa de alteração. Arquivos traduzidos tem uma [tag de revisão e créditos](https://github.com/php/doc-pt_br/wiki/Tag-de-revis%C3%A3o) que precisam ser alterados quando arquivos são sincronizados com o original em inglês.
 
 ## Adicionando nova documentação
 
 Para adicionar novos arquivos na documentação original, há algumas opções automatizadas para extensões, explicadas no [PHP Manual Contribution Guide](http://doc.php.net/tutorial/editing.php).
 
-Arquivos inexistentes na tradução mas que existem no original em Inglês, basta copiar o arquivo com o mesmo caminho e nome, dentro de `phpdoc/{LANG}`. O processo de tradução é alterar o conteúdo texto da documentação XML. Não se esqueça de preencher ou atualizar a [tag de revisão](https://github.com/php/doc-pt_br/wiki/Tag-de-revis%C3%A3o).
+Arquivos inexistentes na tradução mas que existem no original em Inglês, basta copiar o arquivo com o mesmo caminho relativo e nome, dentro de `phpdoc/{LANG}`. O processo de tradução é alterar o conteúdo texto (mas não os atributos) do texto XML. Não se esqueça de preencher ou atualizar a [tag de revisão](https://github.com/php/doc-pt_br/wiki/Tag-de-revis%C3%A3o).
 
 ## Validando suas alterações
 
@@ -186,7 +195,7 @@ A documentação é compilada toda noite às 23:00 CST, e então sincronizada em
 
 **Fontes em Inglês:** Tente fazer com que as linhas no XML tenham 80 letras ou menos. Esse é um requisito suave, com 100 letras sendo o máximo aceitável. Isto facilita por deixar os *diffs* simples, o que é muito útil aos tradutores de todas as linguas. Então siga essa regra cuidadosamente.
 
-**Fontes traduzidos:** Nas traduções é sugerido um outro estilo. Tente fazer com que o arquivo traduzido tenha o mesmo *número de linhas* que o arquivo original. Em particular, que as linhas contenham quase as mesmas tags nas mesmas linhas, e com a mesma indentação, nem que para isso as linhas traduzidas fiquem bem mais compridas que as linhas do texto original. Isso porque o Inglês é uma língua bem sucinta, de forma que as linhas traduzidas tendem a serem bem maiores. Manter o mesmo número de linhas, e as *tags* quase nas mesmas linhas entre original e tradução ajudam enormemente no processo de *atualização* das traduções, que é a maior parte do esforço.
+**Fontes traduzidos:** Nas traduções é sugerido um outro estilo. Tente fazer com que o arquivo traduzido tenha o mesmo *número de linhas* que o arquivo original. Em particular, que as linhas contenham quase as mesmas tags, quase nas mesmas linhas, e com a mesma indentação, nem que para isso as linhas traduzidas fiquem bem mais compridas que as linhas do texto original. Isso porque o Inglês é uma língua bem sucinta, de forma que as linhas traduzidas tendem a serem bem maiores. Manter o mesmo número de linhas, e as *tags* quase nas mesmas linhas entre original e tradução ajudam enormemente no processo de *atualização* das traduções, que é a maior parte do esforço.
 
 ## *Whitespaces*
 
