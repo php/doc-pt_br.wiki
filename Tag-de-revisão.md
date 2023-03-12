@@ -4,13 +4,13 @@
 
 Para facilitar a sincronização entes fontes originais e traduções há uma linha especial nos arquivos, chamada *revision tag* (tag de revisão). Em cada tradução ou atualização essa tag de revisão precisa ser sincronizada, conforme o explicado a seguir.
 
-Nos arquivos **originais** podem conter uma linha bem no começo do arquivo, com o seguinte formato:
+Nos arquivos **originais** podem conter um texto bem no começo do arquivo, com o seguinte formato:
 
 ```
-<!-- $Revision: ...
+<!-- $Revision:$ -->
 ```
 
-Nos **arquivos traduzidos** essa linha deve ser **substituída** por uma linha no formato:
+Nos **arquivos traduzidos** essa texto deve ser **substituído** por um texto no formato:
 
 ```
 <!-- EN-Revision: hhhh Maintainer: xxxx Status: ssss --><!-- CREDITS: zzzz,yyyy,xxxx -->
