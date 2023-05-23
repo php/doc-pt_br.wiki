@@ -1,213 +1,55 @@
-Para realizar testes de *pull requests* enviados, uma série de scripts foram desenvolvidos para facilitar esse procedimento corriqueiro.
+Para realizar testes de *pull requests* enviados, um [conjunto de scripts](https://github.com/php/doc-pt_br/tree/master/.tools/test) foi desenvolvido para facilitar esses procedimentos repetitivos. Alguns desses scripts também facilitam a vida de quem trabalha mais ativamente com a tradução.
 
-Testes não precisam de credenciais, e para evitar problemas outros, é melhor realizar os testes um em checkout exclusivo para isso:
+Testes não precisam de credenciais, e para evitar problemas outros, é melhor realizar os testes em um checkout exclusivo para isso. Os comandos a seguir criam o repositório separado e também disponibilizam os scripts em um caminho mais acessível:
 
 ```
 mkdir phpdoc-prtests
 cd phpdoc-prtests
+
 git clone git@github.com:php/doc-base.git   doc-base
 git clone git@github.com:php/doc-en.git     en
 git clone git@github.com:php/doc-pt_br.git  pt_BR
+
+ln -s pt_BR/.tools/test/all.sh  all.sh
+ln -s pt_BR/.tools/test/conf.sh conf.sh
+ln -s pt_BR/.tools/test/diff.sh diff.sh
+ln -s pt_BR/.tools/test/find.sh find.sh
+ln -s pt_BR/.tools/test/gind.sh gind.sh
+ln -s pt_BR/.tools/test/open.sh open.sh
+ln -s pt_BR/.tools/test/push.sh push.sh
+ln -s pt_BR/.tools/test/test.sh test.sh
+ln -s pt_BR/.tools/test/trim.sh trim.sh
+ln -s pt_BR/.tools/test/wipe.sh wipe.sh
 ```
 
-O procedimento é o seguinte, que utiliza os scripts abaixo:
+## Scripts de teste
 
-1. Primeiro deve-se atualizar e conferir se o repositório oficial está compilando corretamente: `./conf.sh`.
+Os scripts seguintes são primariamente utilizados para teste de *pull requests*:
 
-2. Em caso de problemas de IDs inexistentes, o `find.sh` pode ajudar a procurar textos em todos os diretórios, original e traduções, assim como o `open.sh` ajuda a abrir original e tradução simultaneamente a partir de um único caminho relativo.
+- `test.sh`: Baixa o patchset de um pull request, o aplica localmente e testa a integridade do XML.
+- `wipe.sh`: Remove quaisquer alterações locais, de maneira destrutiva, apagando sem perguntar.
 
-3. Se o gatinho aparecer, tudo está bem para realizar o teste do pull request. Para tanto, deve executar `./test.sh [pr-number]`.
+O procedimento de teste de pull requests é resumido nos seguintes passos:
 
-4. Se o gatinho aparecer novamente, então o manual está compilando. Para enviar as alterações, realize o merge diretamente pela interface do GitHub e após isso rode um `./wipe.sh` para restabelecer o repositório de testes ao seu estado original.
+1. `wipe.sh`, para remover quaisquer alterações no meio do caminho;
+2. `test.sh number`, para baixar e testar um pull request proposto.
 
-O fluxo, em grande resumo:
+## Scripts de desenvolvimento
 
-1. `./conf.sh`
-2. `./test.sh [pr-number]`
-3. `./wipe.sh`
-4. Merge diretamente no GitHub
+Os scripts seguintes são primariamente utilizados durante a tradução corriqueira do manual:
 
-E é isso.
+- `all.sh`: Atualiza o checkout local, testa a integridade do XML, recria o `revcheck.html` local, e mostra quaisquer diferenças. Utilizar no início de um dia.
 
-**Atenção:** O `wipe.sh` é extremamente agressivo. Ele descartará quaisquer alterações locais, para criar ou recriar um ambiente mais próximo do repositório no servidor.
+- `conf.sh`: Atualiza o checkout local e testa a integridade do XML. Utilizar durante um processo de tradução longo, para manter sua cópia local compilando.
 
-### `conf.sh`
+- `diff.sh`: Mostra alterações em curso (apenas na tradução). Importante para revisar suas alterações antes de enviar correções. [Nós nos importamos com espaços invisíveis](http://doc.php.net/tutorial/whitespace.php).
 
-```
-(cd doc-base; git pull)
-(cd en;       git pull)
-(cd pt_BR;    git pull)
+- `find.sh`: Realiza uma pesquisa textual nos diretórios de texto (ignora o `doc-base/`). Utilizar quando precisar encontrar um `xml:id` perdido, no original ou na tradução.
 
-#php doc-base/scripts/revcheck.php pt_BR > revcheck.html
-#xdg-open revcheck.html
+- `gind.sh`: Realiza uma pesquisa textual em todos os diretórios. Utilizar quando precisar encontrar `xml:id`s mesmo nos arquivos gerados automaticamente no processo de compilação.
 
-php doc-base/configure.php --with-lang=pt_BR --enable-xml-details
+- `open.sh`: Informe um único nome de arquivo, e o script tentará abrir o arquivo original e traduzido, com o mesmo caminho relativo. Um dos scripts que mais poupam tempo na vida do tradutor.
 
-(cd pt_BR; git status)
-```
+- `trim.sh`: Roda um `dos2unix` nos arquivos alterados, além de um normalizador de espaços. Na prática tenta sincronizar os espaços à esquerda, elimina os espaços à direita e remove fins de linha mistos dos arquivos.
 
-**Observação:** As linhas comentadas permitem a criação e exibição automática do `revcheck.html` em cada execução. Multo útil caso estejam trabalhando em uma estação desktop com interface gráfica.
-
-### `find.sh`
-```
-grep -ri --exclude-dir={doc-base,.svn,.git} --color "$1" .
-```
-
-### `open.sh`
-```
-#!/bin/bash
-
-linha=$1
-
-linha=${linha/'phpdoc/'/''}
-linha=${linha/'/trunk/'/'/'}
-linha=${linha/'./'/''}
-linha=${linha/'en/'/''}
-linha=${linha/'pt_BR/'/''}
-
-en="en/${linha}";
-br="pt_BR/${linha}";
-
-#echo $en;
-#echo $br;
-
-nohup gedit $en $br > /dev/null 2>&1 &
-#atom $en $br
-```
-
-### `test.sh`
-```
-#!/bin/bash
-
-if [[ $# -ne 1 ]]; then
-    echo "Usage: $0 [pr number]" >&2
-    exit 1
-fi
-
-#source wipe.sh
-
-rm patch.txt
-wget "https://patch-diff.githubusercontent.com/raw/php/doc-pt_br/pull/$1.diff" -O patch.txt
-
-if ! $(cd pt_BR; git apply --check ../patch.txt); then
-
-    #(cd pt_BR; git apply --verbose --reject ../patch.txt;)
-    (cd pt_BR; git apply --verbose ../patch.txt;)
-
-else
-
-    (cd pt_BR; git apply ../patch.txt 2>&1 | tee ../merge.txt;)
-    php doc-base/configure.php --with-lang=pt_BR --enable-xml-details    
-    (cd pt_BR; git status)
-    (cd pt_BR; git diff)
-
-    echo
-    echo "If OK, accept the pull on GitHub and then "
-    echo "    ./wipe.sh"
-    echo ""
-
-fi
-```
-
-### `push.sh`
-```
-if [ $# -eq 0 ]
-then msg='Update translation.';
-else msg=$1;
-fi
-
-(cd pt_BR; git commit -a -m "\"$msg\"")
-(cd pt_BR; git push)
-(cd pt_BR; git status)
-```
-
-### `wipe.sh`
-```
-(cd en;    git clean -f -d)
-(cd en;    git checkout .)
-(cd en;    git reset  --hard )
-(cd en;    git pull --rebase )
-(cd en;    git rebase --skip )
-
-(cd pt_BR; git clean -f -d)
-(cd pt_BR; git checkout .)
-(cd pt_BR; git reset  --hard )
-(cd pt_BR; git pull --rebase )
-(cd pt_BR; git rebase --skip )
-
-(cd doc-base; git pull)
-(cd en;       git pull)
-(cd pt_BR;    git pull)
-
-(cd en;    git status)
-(cd pt_BR; git status)
-```
-
-### `spce.php`
-```
-<?php
-
-function wsfix( $filename )
-{
-    $strict = false;
-    
-    $filename = trim( $filename );
-    if ( strpos( $filename , 'en' ) === 0 )
-        $filename = substr( $filename , 2 );
-    if ( strpos( $filename , 'pt_BR' ) === 0 )
-        $filename = substr( $filename , 5 );
-    if ( strpos( $filename , '/' ) === 0 )
-        $filename = substr( $filename , 1 );
-    
-    $enname = 'en/' . $filename;
-    $brname = 'pt_BR/' . $filename;
-    
-    $entext = file_get_contents( $enname );
-    $brtext = file_get_contents( $brname );
-    
-    $enlines = explode( "\n" , $entext );
-    $brlines = explode( "\n" , $brtext );
-    
-    if ( $strict )
-    {
-        if ( count( $enlines ) != count( $brlines ) )
-            die( "Line strict count differs.\n" );
-    }
-    else
-    {
-        if ( count( explode( "\n" , rtrim( $entext ) ) ) != count( explode( "\n" , rtrim( $brtext ) ) ) )
-            die( "Line loose count differs.\n" );
-    }
-    
-    $i = 0;
-    $l = count( $enlines );
-    for ( $i = 0 ; $i < $l ; $i++ )
-    {
-        if ( array_key_exists( $i , $enlines ) == false )
-            continue;
-        if ( array_key_exists( $i , $brlines ) == false )
-            continue;
-        
-        $en = $enlines[$i];
-        $br = $brlines[$i];
-        
-        $ws = "";
-        $chars = str_split( $en );
-        foreach( $chars as $char )
-            if ( $char == ' ' )
-                $ws .= ' ';
-            else
-                break;
-        
-        $br = $ws . trim( $br );
-        $br = rtrim( $br );
-        
-        $brlines[$i] = $br;
-    }
-    
-    $brtext = implode( "\n" , $brlines );
-    file_put_contents( $brname , $brtext );
-}
-
-wsfix ( $argv[1] );
-```
+- `wipe.sh`: Faz um hard reset dos repositórios. **CUIDADO!** Sai apagando arquivos sem perguntar.
