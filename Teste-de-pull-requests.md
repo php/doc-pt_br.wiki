@@ -44,12 +44,12 @@ Os scripts seguintes são primariamente utilizados durante a tradução corrique
 
 - `diff.sh`: Mostra alterações em curso (apenas na tradução). Importante para revisar suas alterações antes de enviar correções. [Nós nos importamos com espaços invisíveis](http://doc.php.net/tutorial/whitespace.php).
 
-- `find.sh`: Realiza uma pesquisa textual nos diretórios de texto (ignora o `doc-base/`). Utilizar quando precisar encontrar um `xml:id` perdido, no original ou na tradução.
+- `find.sh`: Realiza uma pesquisa textual nos diretórios de texto (ignora o `doc-base/`). Utilizar quando precisar encontrar um `xml:id` perdido ou uma palavra errada, no original ou na tradução.
 
 - `gind.sh`: Realiza uma pesquisa textual em todos os diretórios. Utilizar quando precisar encontrar `xml:id`s mesmo nos arquivos gerados automaticamente no processo de compilação.
 
-- `open.sh`: Informe um único nome de arquivo, e o script tentará abrir o arquivo original e traduzido, com o mesmo caminho relativo. Um dos scripts que mais poupam tempo na vida do tradutor.
+- `open.sh`: Informe um único nome de arquivo, e o script tentará abrir o arquivo original e traduzido, lado a lado, com os mesmos caminhos relativos. Um dos scripts que mais poupam tempo na vida do tradutor.
 
-- `trim.sh`: Roda um `dos2unix` nos arquivos alterados, além de um normalizador de espaços. Na prática tenta sincronizar os espaços à esquerda, elimina os espaços à direita e remove fins de linha mistos dos arquivos.
+- `trim.sh`: Normalizador de espaços e linhas. Na prática faz a sincronia de linhas em branco e espaços à esquerda, e elimina os espaços à direita no arquivo traduzido, utilizando o arquivo original como modelo.
 
-- `wipe.sh`: Faz um hard reset dos repositórios. **CUIDADO!** Sai apagando arquivos sem perguntar.
+- `wipe.sh`: Elimina todas as alterações e commits locais dos repositórios locais. **CUIDADO!** Sai apagando tudo sem perguntar.
