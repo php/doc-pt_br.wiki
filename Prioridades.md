@@ -2,8 +2,8 @@ A tradução do Manual do PHP para português do Brasil possui uma grande quanti
 
 * Lista de arquivos [desatualizados](http://doc.php.net/revcheck.php?p=files&lang=pt_br).
 * Lista de arquivos [sem rastreamento](http://doc.php.net/revcheck.php?p=misstags&lang=pt_br).
-* Lista de arquivos [abandonados](https://github.com/search?q=repo%3Aphp%2Fdoc-pt_br+path%3A*.old&type=code)
 * Lista de arquivos [não traduzidos](http://doc.php.net/revcheck.php?p=missfiles&lang=pt_br).
+* Lista de arquivos [abandonados](https://github.com/search?q=repo%3Aphp%2Fdoc-pt_br+path%3A*.old&type=code)
 
 A seguir é listado as prioridade de tradução, organizado do mais prioritário ao menos:
 
