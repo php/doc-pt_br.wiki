@@ -231,7 +231,15 @@ Ou ainda:
 ```
 A mensagem pode ser um simples `Update translation.` no caso de atualizações de texto traduzido, mas deve ser bem mais detalhada no caso de alterações em scripts. No [guia de edição](https://github.com/php/doc-pt_br/wiki/Guia-de-edi%C3%A7%C3%A3o-do-manual) há uma descrição de como escrever mensagens melhores, que inclusive disparam procedimentos automatizados.
 
-O último passo precisa ser realizado no site do GitHub. Veja os detalhes em [1](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/about-pull-requests), [2](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request) e [3](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request-from-a-fork) caso não saiba como fazer.
+Com isso, suas alterações foram encaminhadas ao seu fork particular. O último passo é criar um *pull request* com essa alterações, de forma que as alterações com o seu *fork* sejam encaminhadas para revisão no repositório oficial. Caso não sabia como fazer isso, veja os detalhes em [1](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/about-pull-requests), [2](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request) e [3](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request-from-a-fork).
+
+### Sincronizar o *fork*
+
+Pode acontecer do seu repositório ficar dessincronizado. Isso ocorre porque na prática são dois repositórios completamente separados, ainda que tenham uma história em comum, e porque o repositório oficial continua recebendo alterações de outras pessoas, o que acaba não refletido no seu *fork*.
+
+Assim, após o seu *pull request* ser aceito, ou antes de começar uma nova tradução, é importante sincronizar o seu *fork*. Esses passos, que ocorrem no GitHub, estão descritos no final do [roteiro web](https://github.com/php/doc-pt_br/wiki/Roteiro-web#depois-que-o-seu-pull-request-%C3%A9-aceito).
+
+### Considerações finais
 
 Ufa!
 
