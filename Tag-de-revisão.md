@@ -17,7 +17,7 @@ Onde:
 * `hhhh`: É o hash **completo** do arquivo em **inglês** que aparece nas [ferramentas de documentação](https://github.com/php/doc-pt_br/wiki/Prioridades).
 * `xxxx`: É o apelido do tradutor que se responsabiliza em manter esse arquivo atualizado. Informar sua credencial php.net, ou seu login no GitHub, ou ainda `none` ou `_` caso seja uma contribuição esporádica (explicado abaixo).
 * `ssss`: É um código de status, explicado abaixo.
-* `zzzz,yyyy,xxxx`: Uma relação de todas as pessoas que trabalharam no arquivo, incluindo você. Logins separados por vírgula.
+* `zzzz,yyyy,xxxx`: Uma relação de todas as pessoas que trabalharam no arquivo, incluindo você. Logins separados por vírgula, acréscimos no final.
 
 Os valores previstos para o `Status` são:
 
