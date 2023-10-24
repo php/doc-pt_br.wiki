@@ -15,7 +15,7 @@ Os arquivos de `chapters/`, `language/`, `security/`, `features/` e `install/`, 
 
 Os [arquivos desatualizados](http://doc.php.net/revcheck.php?p=files&lang=pt_br) são aqueles que já passaram por uma tradução no passado, porém o arquivo original em inglês foi alterado desde então. Esses arquivos apresentam, então, informações desatualizadas e por isso ganham prioridade alta.
 
-Arquivos desatualizados a mais de **90 dias** não tem mais a reserva implícita ao *maintainer*, e podem ser livremente alterados, inclusive alterando o *maintainer*. A informação de quantos dias o arquivo está desatualizado aparece no revcheck local (ver abaixo).
+Arquivos desatualizados a mais de **90 dias** não tem mais a reserva implícita ao `Maintainer` preenchido, e podem ser livremente alterados, inclusive a alteração do próprio `Maintainer`. A informação de quantos dias o arquivo está desatualizado aparece no revcheck local (ver abaixo).
 
 ### Prioridade média: arquivos sem rastreamento
 
