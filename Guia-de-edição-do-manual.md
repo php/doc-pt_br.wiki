@@ -1,205 +1,162 @@
-
-> Essa é uma tradução, com adaptações, do [PHP Manual Contribution Guide](http://doc.php.net/tutorial/). Caso queira contribuir com os arquivos originais em inglês, deve-se utilizar o manual original.
-
 # Introdução
 
-O PHP é bem conhecido por possuir uma documentação excelente. Documentação esta que é criada por voluntários que fazem alterações coletivamente, todos os dias. Este guia foi projetado para as pessoas que trabalham na documentação oficial do PHP.
+O PHP é bem conhecido por possuir uma excelente documentação. Documentação esta que é criada por voluntários que fazem alterações coletivamente, todos os dias.
 
-# Glossário
+Esse guia é um resumo do guia original em inglês, *PHP Manual Contribution Guide*, disponível em [http://doc.php.net/tutorial/](http://doc.php.net/tutorial/). A leitura do guia original é importante para todos aqueles que desejem se tornar tradutores oficiais do manual, e para além disso, de se tornarem autores ou editores do manual.
 
-Esse guia utiliza uma terminologia que você precisa conhecer. Não se preocupe, é simples:
+Porém o guia original é longo e extenso, e aqui resumimos ao máximo as informações, em português, para permitir um começo bem mais suave aos novos participantes. Esse guia resumido facilita também a vida dos tradutores atuais, ao concentrar comandos de ferramentas e convenções utilizadas na tradução brasileira, onde elas diferem das convenções oficiais, em um único documento.
 
-* **autor** - Pessoa que contribui na versão original do manual em inglês;
-* **tradutor** - Pessoa que traduz o manual em inglês para outra língua.
-* **{LANG}** - O código da linguagem, geralmente o código da língua, podendo estar sufixado por uma variante. Por exemplo, a tradução para Português do Brasil utiliza o código `pt_BR`.
+## Estrutura da documentação
 
-# Entrando para a equipe
+O Manual do PHP é escrito em arquivos XML seguindo o padrão DocBook. Cada língua do manual é hospedada em repositórios GitHub separados. O manual em inglês fornece a estrutura básica, e as traduções vão lentamente incluindo arquivos em seus próprios repositórios.
 
-Entrar para a equipe de Documentação do PHP é um processo simples, mas tem um processo ainda assim. Ele pode ser resumido nos seguintes passos:
+Um processo de compilação especial compila uma versão da tradução que usa os arquivos traduzidos, e complementa os arquivos faltantes com a versão do manual em inglês.
 
-## Coordenação
+### O manual em inglês
 
-As comunicações oficiais ocorrem em *mailing lists* ou por *issues*. Você deve se inscrever e comunicar pelas listas. Inscreva-se no *mailing* e mande um "Olá" para comentar no que está interessado em fazer, ou abra um *issue*. Se preferir pode ficar só observando por um tempo, ou ler os arquivos e *issues* anteriores antes, mas não deixe de conversar com a gente.
+Os fontes do manual em inglês estão hospedados no repositório [`php/doc-en`](https://github.com/php/doc-en) no GitHub, e a coordenação desse manual ocorre através da maillist [phpdoc@lists.php.net](mailto:phpdoc@lists.php.net), e também através de *issues* e *pull requests* no repositório GitHub.
 
-### Para autores
+### O manual em português do Brasil
 
-Mensagens para a lista de autores devem ser encaminhadas no email [phpdoc@lists.php.net](mailto:phpdoc@lists.php.net).
+Os fontes do manual em inglês estão hospedados no no reposiório [`php/doc-pt_br`](https://github.com/php/doc-pt_br) no GitHub, e a coordenação desse manual ocorre através da maillist [phpdoc@lists.php.net](mailto:doc-pt-br@lists.php.net) e também através de *issues* e *pull requests* no repositório GitHub da tradução.
 
-### Para tradutores
+Para se inscrever na listas dos originais e da tradução, envie um email para [doc-pt-br-subscribe@lists.php.net](mailto:doc-pt-br-subscribe@lists.php.net) e [phpdoc@lists.php.net](mailto:doc-pt-br@lists.php.net), respectivamente. E para acompanhar os repositórios, inscreva-se através da funcionalidade de `Watch` dos repositórios.
 
-Para se inscrever na lista da tradução para Português do Brasil mande um email em branco para [doc-pt-br-subscribe@lists.php.net](mailto:doc-pt-br-subscribe@lists.php.net). Para conversar basta mandar emails para o endereço [doc-pt-br@lists.php.net](mailto:doc-pt-br@lists.php.net).
+Para além dos repositórios de fontes XML, há também o repositório [`php/doc-base`](https://github.com/php/doc-base), que contém o ferramental de validação e compilação do manual. Apesar dele ser uma parte importante do Manual do PHP em todas as linguagens, provavelmente somente os coordenadores das traduções acompanham esse repositório, não sendo parte do dia a dia de autores, editores e tradutores.
 
-### Altere alguns arquivos, envie alguns *pull requests*
+## Estrutura de uma tradução
 
-Essa é a principal atividade do manual. E a forma de realizar isso é através dos projetos GitHub de cada linguagem do manual. A diferença é que é necessário criar uma conta no GitHub, realizar um *fork* do repositório antes de começar, e enviar *pull requests* quando terminar suas alterações. Veja o [roteiro web](https://github.com/php/doc-pt_br/wiki/Roteiro-web) em caso de dúvidas.
+O processo de tradução ocorre através da replicação de cada arquivo dos originais em inglẽs, em um arquivo já traduzido no repositório da tradução. Há também um grande trabalho contínuo de atualizações, recriando nas traduções as alterações realizadas nos originais em inglês.
 
-Caso tenha familiaridade com ferramentas em linha de comando, você pode trabalhar no manual através de uma cópia local, conforme explicado no [roteiro git](https://github.com/php/doc-pt_br/wiki/Roteiro-git).
+É possível fazer as traduções e atualizações utilizando apenas a interface web do GitHub, mas isso provavelmente só vai funcionar para alterações pontuais. Para fazer traduções de arquivos inteiros, é mais viável fazer cópias dos repositórios e trabalhar com arquivos locais.
 
-**Tradução Português do Brasil:** Esses dois roteiros práticos acima são os que de fato são utilizados pelos tradutores em Português do Brasil. Tenha isso em mente, mas continue lendo o resto deste guia, pois ele contém várias questões de projeto e estilo, que também devem ser seguidos. Depois de terminar de ler esse guia, escolha um dos roteiros acima, para daí dar os primeiros passos práticos na tradução.
-
-## Obtendo acesso direto no repositório oficial
-
-Se você sentir que gosta desse tipo de trabalho, e o está realizando regularmente, existe uma forma mais eficiente que é utilizar o GitHub diretamente. Isso requer uma conta no GitHub e permissões nos repositórios oficiais do PHP. Depois de realizar traduções por alguns meses, converse com os tradutores/autores de como solicitar uma.
-
-Mas esse é o último passo. Primeiro é preciso conseguir alterar o manual. A próxima seção explica como obter os fontes do manual e como eles estão estruturados.
-
-# Estrutura dos fontes do manual
+O passo a passo de usar a interface web é explicado em um [roteiro específico](https://github.com/php/doc-pt_br/wiki/Roteiro-web). Mas nesse guia estamos focados em traduções completas, e daí vamos utilizar um resumo do [roteiro git](https://github.com/php/doc-pt_br/wiki/Roteiro-git).
 
 ## Baixando os fontes
 
-Os fontes do Manual do PHP estão armazenados em repositórios GitHub. Você não precisa de um acesso especial para realizar o `clone` (cópia local dos arquivos), mas precisará de tal acesso se quiser enviar alterações ao servidor. Esse tutorial assume que você tem um conhecimento básico do git. Caso contrário você a respeito dessa ferramenta com no livro <ins>[Pro Git](https://git-scm.com/book/en/v2).
-
-**Tradução Português do Brasil:** Se é a primeira vez lidando com o git, pode também consultar o guia prático e extremamente resumido disponível em [rogerdudler.github.io](https://rogerdudler.github.io/git-guide/index.pt_BR.html).
+Os arquivos fontes do manual e  ferramentas associadas estão publicados em repositórios GitHub, de forma que você não precisa de um acesso especial para realizar uma cópia dos dados. Esse tutorial assume que você tem um conhecimento básico do `git`. Caso contrário você pode aprender a respeito dessa ferramenta com no livro [Pro Git](https://git-scm.com/book/en/v2). Há também um guia prático e extremamente resumido disponível em [rogerdudler.github.io](https://rogerdudler.github.io/git-guide/index.pt_BR.html).
 
 Para baixar os arquivos do manual, utilize os seguintes comandos:
 
 ```
 mkdir phpdoc
 cd phpdoc
+
 git clone https://github.com/php/doc-base.git doc-base
-git clone https://github.com/php/doc-en.git   en
+git clone https://github.com/php/doc-en.git   en
+git clone https://github.com/php/doc-pt_br    pt_BR
 ```
 
-Caso queira trabalhar com uma tradução, execute também:
-
-```
-git clone https://github.com/php/doc-{LANG}.git {LANG}
-```
-
-Estes comandos criarão um diretório chamado `phpdoc`, que você pode mudar para o que desejar. Esse diretório irá conter uma pasta com os fontes em inglês e uma pasta chamada `doc-base`, contendo alguns utilitários.
-
-Caso vá trabalhar exclusivamente com ferramentas online esse passo não é necessário, pois esses arquivos estarão disponíveis nas próprias ferramentas.
+Estes comandos criarão um diretório chamado `phpdoc`, que você pode mudar o nome se deseja. Esse diretório irá conter diretórios com os fontes em inglês em `en`, os fontes em português em `pt_BR`, e as ferramentas de tradução no diretório `doc-base`.
 
 A sequência de comandos completa para quem for trabalhar no manual em Português do Brasil está resumida no [roteiro git](https://github.com/php/doc-pt_br/wiki/Roteiro-git).
 
-**Tradução Português do Brasil:** Os comandos, completos, para baixar uma cópia funcional da tradução são os seguintes:
-```
-mkdir phpdoc
-cd phpdoc
-git clone https://github.com/php/doc-base.git doc-base
-git clone https://github.com/php/doc-en.git   en
-git clone https://github.com/php/doc-pt_br    pt_BR
-```
+## Arquivos traduzir e especiais
 
-## Estrutura de arquivos
+A imensa maioria dos arquivos dentro dos diretórios de fontes do manual são arquivos XML simples, que devem ser traduzidos os textos mas não as tags e atributos XML.
 
-A estrutura dos arquivos fontes do manual é bem intuitiva. A parte mais complicada é a documentação das extensões, que são a maior parte do manual, dado que todas as funções são agrupadas como extensões.
+Há alguns arquivos mais importantes ou com funções diferentes:
 
-A documentação das extensões estão localizadas em pastas com nome `/phpdoc/{LANG}/reference/EXTENSION_NAME/`. Por exemplo, a documentação da extensão calendário existe na pasta `/phpdoc/{LANG}/reference/calendar/`. Lá você encontrará vários arquivos.
+* `translation.xml` - Esse arquivo é utilizado como um repositório central de informações dos tradutores, podendo ser utilizado também para coordenação. Contém um texto introdutório e uma lista dos tradutores. Esse arquivo não existe na árvore em Inglês;
 
-* `book.xml` - Funciona como um container da extensão, possuindo um prefácio.
+* `language-defs.ent` - Contém traduções de *entities* utilizados pela linguagem, que aparecem copiados em várias partes do manual;
 
-* `setup.xml` - Inclui instruções de instalação e documentação sobre configuração.
+* `language-snippets.ent` - *Entities* XML mais longos, traduzidos para a linguagem. Coisas repetitivas como alertas, notas, etc.
 
-* `constants.xml` - Lista todas as constantes que a extensão declara, se houver.
 
-* `configure.xml` - Essas informações geralmente existem no arquivo `setup.xml`, mas se esse arquivo existir ele é automagicamente incluído no `setup.xml`.
+Se algum arquivo não existir em uma tradução, o equivalente em inglês será utilizado na compilação do manual. Isso significa que você *não* deve colocar arquivos *sem tradução* nos diretórios da tradução. Isso causará confusão na compilação, e poderá fazer com que a compilação do manual pare de funcionar.
 
-* `examples.xml` - Exemplos variados da extensão.
+Alguns arquivos que existem nos fontes originais não devem ser replicados na tradução se não tiverem texto nenhum. São arquivos que só contém dados estruturais, sem texto traduzível, ou ainda por serem arquivos gerados automaticamente. Em resumo, só copie arquivos em que alguma tradução seja feita, e *não* replique arquivos sem tradução alguma.
 
-* `foo.xml` - Pode ser qualquer coisa relacionada a extensão. Nesse caso é preciso incluí-lo explicitamente através do book.xml.
+Para ver exemplos desses arquivos "não traduzir e não copiar", veja o conteúdo de arquivos com nomes `reference/*/entities.*.xml` ou `reference/*/versions.xml` no repositório de fontes em inglês.
 
-Uma extensão procedural também possuirá:
+## Editando os fontes do manual
 
-* `reference.xml` - Container para as funções, raramente contém informações.
+Os fontes do manual seguem uma padronização específica para arquivos texto, a saber:
 
-* `functions/` - Pasta com um arquivo XML por função que a extensão declare.
+* Somente codificação UTF-8;
+* Somente fim de linhas `\n`;
+* Indentação somente espaços;
+* Espaços a direita removidos.
 
-Uma extensão orientada à objetos conterá:
+O texto em si segue um guia de estilo, descrito mais abaixo.
 
-* `classname.xml` - Container para os métodos definidos na classe, contendo também informações básicas sobre a mesma.
+## Rastreamento de versões
 
-* `classname/` Pasta que contém um arquivo XML por método que a classe declare.
-
-Há alguns outros arquivos importantes, não relacionados às extensões.
-
-* `{LANG}/language-defs.ent` - Contém traduções de *entities* utilizados pela linguagem. Por exemplo, os prefixos de capítulos, mas você deve colocar entities utilizados somente por sua linguagem aqui.
-
-* `{LANG}/language-snippets.ent` - Trechos de XML mais longos, traduzidos para a linguagem. Coisas repetitivas como alertas, notas, etc.
-
-* `{LANG}/translation.xml` - Esse arquivo é utilizado para ser um repositório central das traduções, contendo um curto texto introdutório e uma lista de pessoas. Esse arquivo não existe na árvore em Inglês.
-
-## Somente para traduções
-
-Se algum arquivo não existir na sua tradução, o equivalente em Inglês será utilizado na compilação do manual. Isso significa que você *não deve colocar arquivos sem tradução* nos diretórios da tradução. Isso causará confusão na compilação, e poderá fazer com que alguns utilitários parem de funcionar.
-
-Alguns arquivos que existem nos fontes originais não devem ser replicados na tradução. Ou por serem arquivos que só contém dados estruturais, sem texto traduzível (arquivos `/reference/*/entities.*.xml`), ou ainda por serem arquivos gerados automaticamente (por exemplo, `/reference/*/versions.xml`). Para lembrar, só devem ser acrescentados na tradução os arquivos *modificados* por texto traduzido, e não se deve replicar arquivos sem alteração alguma. *Patchs* com arquivos inalterados serão recusados.
-
-# Editando os fontes do manual
-
-Quando for editar os fontes do manual, você tem de lembrar de algumas coisas:
-
-* Utilize somente a codificação UTF-8
-* Siga o guia de estilo (abaixo)
-
-## Editando arquivos existentes
-
-Abra os arquivos e altere o texto. Simples assim.
-
-Arquivos em inglês tem uma [tag de revisão](https://github.com/php/doc-pt_br/wiki/Tag-de-revis%C3%A3o) fixa, que não precisa de alteração. Arquivos traduzidos tem uma [tag de revisão e créditos](https://github.com/php/doc-pt_br/wiki/Tag-de-revis%C3%A3o) que precisam ser alterados quando arquivos são sincronizados com o original em inglês.
-
-## Adicionando nova documentação
-
-Para adicionar novos arquivos na documentação original, há algumas opções automatizadas para extensões, explicadas no [PHP Manual Contribution Guide](http://doc.php.net/tutorial/editing.php).
-
-Arquivos inexistentes na tradução mas que existem no original em Inglês, basta copiar o arquivo com o mesmo caminho relativo e nome, dentro de `phpdoc/{LANG}`. O processo de tradução é alterar o conteúdo texto (mas não os atributos) do texto XML. Não se esqueça de preencher ou atualizar a [tag de revisão](https://github.com/php/doc-pt_br/wiki/Tag-de-revis%C3%A3o).
+Arquivos em inglês podem conter uma tag de revisão fixa, na forma de um comentário XML assim: `<!-- $Revision$ -->`. Já os arquivos traduzidos devem conter [tag de revisão e créditos](https://github.com/php/doc-pt_br/wiki/Tag-de-revis%C3%A3o), que precisam ser alterados toda vez que um arquivo é atualizado.
 
 ## Validando suas alterações
 
-Cada vez que fizer alterações nos fontes da documentação, seja no Inglês ou numa tradução, você deve validar essas alterações para garantir que o manual esteja compilando sem erros. O script [configure.php](https://github.com/php/doc-base/blob/master/configure.php) contido no repositório [doc-base](https://github.com/php/doc-base) realiza essa validação. O que você deve fazer é executá-lo:
+Cada vez que fizer alterações nos fontes da documentação, seja no Inglês ou numa tradução, você deve validar essas alterações para garantir que o manual esteja compilado sem erros. O script [configure.php](https://github.com/php/doc-base/blob/master/configure.php) contido no repositório [doc-base](https://github.com/php/doc-base) realiza essa validação. O que você deve fazer é:
+
+* Para validar o manual em inglês:
+```
+php doc-base/configure.php
+```
+* Para validar o manual em português brasileiro:
 
 ```
-cd phpdoc
-php doc-base/configure.php --with-lang={LANG}
+php doc-base/configure.php --with-lang=pt_BR
 ```
 
 Caso esteja validando os fontes originais você pode omitir a opção `--with-lang`. Quando o processamento acima termina com a mensagem `All good. Saving .manual.xml… done.` então o documento é válido, e você pode então submeter as alterações.
 
 ## Enviando suas alterações
 
-Caso tenha que modificar diretamente os repositórios GitHub oficiais, basta fazer o `commit` e `push` se duas alterações.
-
-Caso não possua, as alterações podem ser enviadas por *pull requests*, conforme explicados nos roteiros [git](https://github.com/php/doc-pt_br/wiki/Roteiro-git) e [web](https://github.com/php/doc-pt_br/wiki/Roteiro-web).
+O envio de alterações segue o fluxo normal do controle de versão git. Primeiro você executa os comandos `git add` e `git commit` no seu repositório local, e depois executa um `git push` contra repositório um central público.
 
 Atenção na hora de formular a mensagem que acompanha os commits. É utilizado o seguinte padrão:
 
 ```
-Primeira linha, com brevíssima descrição
+Um breve resumo de uma linha, na primeira linha
 
-Separado por uma linha em branco, uma longa descrição opcional,
-sendo normalmente utilizado texto Markdown simples, com linhas
-limitadas a 70 caracteres ou menos.
+Um bloco de texto, opcional, contendo a descrição detalhada
+das alterações realizadas, separado do resumo com uma linha
+em branco, e podendo utilizar formatação Markdown simples,
+com linhas limitadas a 70 caracteres ou menos.
 
 Linha final de comandos automáticos.
 ```
 
-A linha final aceita comandos na forma:
-* `Fix #nnnnn: Bug title` -- Automaticamente fecha o respectivo bug no [bugtracker](https://bugs.php.net/);
+A linha final reconhece comandos automatizados no formato:
+
 * `Closes GH-nnn` -- Automaticamente fecha um *issue* no GitHub associado.
+* `Fix #nnnnn: Bug title` -- Automaticamente fecha o respectivo bug no [bugtracker](https://bugs.php.net/);
 
-## Visualizando as alterações online 
+Os tradutores têm acesso para fazer `pull`s diretamente contra os repositórios oficiais. Para contribuições de pessoas sem acesso direto, após o `git pull` acima, é necessário iniciar um `pull request` na interface do GitHub, a partir do seu repositório fork.
 
-A documentação é compilada toda noite às 23:00 CST, e então sincronizada em vários sites espelho. Um site espelho especial está disponível no link [docs.php.net](http://docs.php.net/), onde a compilação do manual é atualizada a cada seis horas. Se algum erro ocorrer, a mensagem é encaminhada para a lista apropriada (`doc-{LANG}@lists.php.net`). Os logs das compilações estão disponíveis no endereço [http://doc.php.net/logs/](http://doc.php.net/logs/).
+## Visualizando as alterações online
+
+A documentação é compilada diariamente às 23:00 CST, e então sincronizada em vários sites espelho. Um site espelho especial está disponível no link [docs.php.net](http://docs.php.net/), onde a compilação do manual é atualizada a cada seis horas. Se algum erro ocorrer, a mensagem é encaminhada para a lista apropriada (`doc-$LANG@lists.php.net`). Os logs das compilações estão disponíveis no endereço [http://doc.php.net/logs/](http://doc.php.net/logs/).
 
 # Guia de estilo
 
 ## Requisitos técnicos
 
-* Todos os arquivos **devem** estar codificados utilizando UTF-8 sem BOM
-
-* Utilizar somente fins de linha estilo Unix (`\n`)
-
-**Observação**: Esses requisitos já são cumpridos pelas ferramentas online. Se aplicam especificamente para quem faz edições offline.
+* Todos os arquivos devem estar codificados em UTF-8 sem BOM;
+* Utilizar somente fins de linha estilo Unix (`\n`);
+* Indentação com espaços;
+* Espaços à direita removidos.
 
 ## Comprimentos de linha
 
-**Fontes em Inglês:** Tente fazer com que as linhas no XML tenham 80 letras ou menos. Esse é um requisito suave, com 100 letras sendo o máximo aceitável. Isto facilita por deixar os *diffs* simples, o que é muito útil aos tradutores de todas as linguas. Então siga essa regra cuidadosamente.
+### Manual em inglês
 
-**Fontes traduzidos:** Nas traduções é sugerido um outro estilo. Tente fazer com que o arquivo traduzido tenha o mesmo *número de linhas* que o arquivo original. Em particular, que as linhas contenham quase as mesmas tags, quase nas mesmas linhas, e com a mesma indentação, nem que para isso as linhas traduzidas fiquem bem mais compridas que as linhas do texto original. Isso porque o Inglês é uma língua bem sucinta, de forma que as linhas traduzidas tendem a serem bem maiores. Manter o mesmo número de linhas, e as *tags* quase nas mesmas linhas entre original e tradução ajudam enormemente no processo de *atualização* das traduções, que é a maior parte do esforço.
+Mantenha as linhas dos arquivos XML em comprimentos em até 80 caracteres, mais ou menos. Também é recomendado começar novas sentenças em novas linhas, mesmo dentro de um parágrafo (também conhecido como [quebras de linha semânticas](https://sembr.org/)).
+
+### Tradução brasileira
+
+Na tradução brasileira é sugerido um outro estilo. Tente fazer com que o arquivo traduzido tenha o mesmo *número de linhas* que o arquivo original.
+
+Em particular, que as linhas contenham quase as mesmas tags, quase nas mesmas linhas, e com a mesma indentação, nem que para isso as linhas traduzidas fiquem bem mais compridas que as linhas do texto original.
+
+Isso porque o Inglês é uma língua bem sucinta, de forma que as linhas traduzidas tendem a serem bem maiores. Manter o mesmo número de linhas, e as *tags* quase nas mesmas linhas entre original e tradução ajudam enormemente no processo de *atualização* das traduções, que é a maior parte do esforço.
 
 ## *Whitespaces*
 
-No XML faça a indentação do código utilizando um espaço apenas. Não use tabulações. Para exemplos de código PHP utilize quatro espaços para indentação, pois os exemplos devem aderir ao [PEAR Coding Standards](http://pear.php.net/manual/en/standards.php).
+O XML é identado com um espaço. Não use tabulações. Para exemplos em código PHP, utilize os padrões específicos para [exemplos no manual](https://doc.php.net/guide/cs-for-examples).
+
+<!-- alfsb: parei aqui. Agora reler o novo dochowto -->
 
 ## Pontuação
 
@@ -244,3 +201,13 @@ O terceiro apêndice é bem interessante, e merece uma leitura: [Porque nós nos
 O [penúltimo apêndice](http://doc.php.net/tutorial/user-notes.php) é um guia de como lidar com as notas de usuário, sua moderação e/ou inclusão no manual. Caso já tenha uma credencial PHP.net, a moderação das notas de usuário é um trabalho sem fim, assim como a própria tradução do manual, e toda ajuda é bem vinda.
 
 O [último apêndice](http://doc.php.net/tutorial/local-setup.php) ensina como levantar um ambiente de compilação e visualização da documentação, ou seja, como recriar os manuais a partir dos fontes, e como criar um espelho da documentação. Mais interessante para quem quer ver o resultado final das traduções, ou para quem está trabalhando especificamente alterações na parte visual do manual.
+
+
+
+
+
+## Obtendo acesso direto no repositório oficial
+
+Se você sentir que gosta desse tipo de trabalho, e o está realizando regularmente, existe uma forma mais eficiente que é utilizar o GitHub diretamente. Isso requer uma conta no GitHub e permissões nos repositórios oficiais do PHP. Depois de realizar traduções por alguns meses, converse com os tradutores/autores de como solicitar uma.
+
+Mas esse é o último passo. Primeiro é preciso conseguir alterar o manual. A próxima seção explica como obter os fontes do manual e como eles estão estruturados.
