@@ -62,17 +62,13 @@ ln -s pt_BR/.tools/test/test.sh test.sh
 ln -s pt_BR/.tools/test/trim.sh trim.sh
 ln -s pt_BR/.tools/test/wipe.sh wipe.sh
 
-# Configurando o espelho como uma fonte de atualizações
+# Configurando o fork como uma fonte de atualizações
 # (pular esse passo quem tiver o acesso direto)
 
-cd pt_BR
-
-git remote add upstream https://github.com/php/doc-pt_br
-git config pull.rebase true
-git pull
-
-cd ..
-cd ..
+git -c pt_BR remote add upstream https://github.com/php/doc-pt_br
+git -c pt_BR remote set-url --push upstream /dev/null
+git -c pt_BR config pull.rebase true
+git -c pt_BR pull
 ```
 
 Isso irá criar uma pasta `phpdoc` no mesmo diretório que os comandos forem executados. Todo o ambiente de tradução está configurado aqui. Para entrar na pasta e ver o seu conteúdo:
