@@ -149,9 +149,9 @@ O script `open.sh` facilita em muito esse procedimento de ficar abrindo o mesmo 
 ### Passo 3: Atualizar a tag de revisão
 
 
-
 <!-- O texto a seguir é copiado do wiki:"Tag de revisão". Mexer lá primeiro, e depois replicar aqui -->
 <!-- COMEÇO DO TEXTO COPIADO de wiki:"Tag de Revisão" -->
+
 
 Os arquivos **originais** podem conter um comentário XML bem no começo do arquivo, com o seguinte texto:
 
@@ -186,8 +186,8 @@ Pode ocorrer do arquivo original não conter uma linha com `<!-- $Revision:$ -->
 
 **Observação:** Os scripts de monitoração das traduções utilizam expressões regulares bem simples para ler a tag de revisão, então os espaços, ordem e formato geral das tags precisam ser exatamente como nos exemplos acima. De outra forma o script não rastreia corretamente as traduções.
 
-<!-- FIM DO TEXTO COPIADO de wiki:"Tag de Revisão" -->
 
+<!-- FIM DO TEXTO COPIADO de wiki:"Tag de Revisão" -->
 
 
 ### Passo 4: Validar a consistência do manual
@@ -242,3 +242,24 @@ Ufa!
 Parece muita coisa, e da primeira vez deve dar medo. Mas não se preocupe. Depois que fizer um ou duas vezes, fica bastante automático, e o medo desaparece.
 
 E é isso. Terminou, daí é [GOTO 1](#passo-1-atualizando-os-fontes).
+
+## Resolvendo a mensagem `commits ahead` no seu fork
+
+Depois de algum tempo, você pode notar que o seu repositório fork no GitHub apresenta a mensagem `This branch is N commits ahead`, mesmo após todas as suas alterações terem sido aceitas e todos os repositórios estarem sincronizados. Uma (longa) explicação das causas dessa eterna dessincronização é dada [neste link](http://www.bacci.com.br/andre/blog/2024/11/github-commits-ahead-after-merge/), mas aqui focaremos apenas em como fazer a mensagem sumir.
+
+Só adianto que se tratam de alterações em princípio destrutivas, e por isso mesmo que só devem ser realizadas no seu repositório fork, e nunca contra os repositórios oficiais. Aviso dado, bora lá. Os comandos para remover a mensagem são os seguintes, separados em três blocos:
+
+```
+git fetch upstream
+
+git switch master
+git rebase -s ours upstream/master
+
+git push --force
+```
+
+O primeiro comando apenas baixa dados do repositório oficial no seu fork. Se ele falhar, veja e reexecute os comandos relacionados a `upstream` mencionados na seção "Configurações iniciais".
+
+O segundo grupo de comandos já envolve alterações destrutivas. No caso o `rebase` reescreve os commits no histórico local, e isso dessincroniza o fork GitHub do seu clone local. O sinal que as coisas deram certo é o `rebase` terminar com a mensagem `Successfully rebased and updated refs/heads/master.` Caso alguma coisa dê errado, basta executar um `git rebase --abort`, que tudo volta como antes.
+
+Por fim, o `git push --force` sobrescreve o repositório remoto `origin` com os dados locais, efetivamente apagando dados no repositório remoto. O repositório `origin` deve ser o seu fork GitHub no caso, e é criado automaticamente pelo `git clone`. Note que entre os comandos de configuração, tomamos o cuidado de invalidar a URL de push de `upstream`, e assim evitar acidentes. Porém isso não evita a rota destrutiva que tradutores com acesso direto, então as pessoas com acesso direto deve tomar cuidados redobrados, de somente executar esses comandos em checkouts de repositórios secundários (ou melhor ainda, nunca executar esses comandos).
