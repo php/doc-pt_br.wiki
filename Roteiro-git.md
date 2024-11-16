@@ -255,11 +255,13 @@ git fetch upstream
 git switch master
 git rebase -s ours upstream/master
 
-git push --force
+git push  --force origin +master
 ```
 
 O primeiro comando apenas baixa dados do repositório oficial no seu fork. Se ele falhar, veja e reexecute os comandos relacionados a `upstream` mencionados na seção "Configurações iniciais".
 
 O segundo grupo de comandos já envolve alterações destrutivas. No caso o `rebase` reescreve os commits no histórico local, e isso dessincroniza o fork GitHub do seu clone local. O sinal que as coisas deram certo é o `rebase` terminar com a mensagem `Successfully rebased and updated refs/heads/master.` Caso alguma coisa dê errado, basta executar um `git rebase --abort`, que tudo volta como antes.
 
-Por fim, o `git push --force` sobrescreve o repositório remoto `origin` com os dados locais, efetivamente apagando dados no repositório remoto. O repositório `origin` deve ser o seu fork GitHub no caso, e é criado automaticamente pelo `git clone`. Note que entre os comandos de configuração, tomamos o cuidado de invalidar a URL de push de `upstream`, e assim evitar acidentes. Porém isso não evita a rota destrutiva que tradutores com acesso direto, então as pessoas com acesso direto deve tomar cuidados redobrados, de somente executar esses comandos em checkouts de repositórios secundários (ou melhor ainda, nunca executar esses comandos).
+Por fim, o `git push --force` sobrescreve o ramo `master` do repositório remoto `origin` com os dados locais, efetivamente apagando dados no repositório remoto. O repositório `origin` deve ser o seu fork GitHub no caso, e é criado automaticamente pelo `git clone`. Note que entre os comandos de configuração, tomamos o cuidado de invalidar a URL de push de `upstream`, e assim evitar acidentes.
+
+Porém isso não evita a rota destrutiva que tradutores com acesso direto *sempre possuem*, então as pessoas com acesso direto deve tomar cuidados redobrados, de somente executar esses comandos em checkouts de repositórios secundários (ou melhor ainda, nunca executar esses comandos).
