@@ -1,8 +1,8 @@
 ### Encontrei um arquivo desatualizado, parcialmente traduzido ou errado
 
-Essa é, infelizmente, uma situação comum na tradução do manual para Português do Brasil, como pode ser observado na [situação atual](https://github.com/php/doc-pt_br/wiki/Situa%C3%A7%C3%A3o-atual).
+Essa era uma situação comum na tradução do manual para Português do Brasil, mas felizmente resolvida (como pode ser observado na [situação atual](https://github.com/php/doc-pt_br/wiki/Situa%C3%A7%C3%A3o-atual)).
 
-Antes de abrir um *issue*, verifique se o arquivo em questão já não está na lista de [arquivos desatualizados](http://doc.php.net/revcheck.php?p=files&lang=pt_br), na lista de [arquivos sem revtag](http://doc.php.net/revcheck.php?p=misstags&lang=pt_br) ou na lista de [arquivos não traduzidos](http://doc.php.net/revcheck.php?p=missfiles&lang=pt_br). Issues abertos para esses arquivos serão fechados, por serem situações já mapeadas.
+Mas antes de abrir um *issue*, verifique se o arquivo em questão já não está na lista de [arquivos desatualizados](http://doc.php.net/revcheck.php?p=files&lang=pt_br), na lista de [arquivos sem revtag](http://doc.php.net/revcheck.php?p=misstags&lang=pt_br) ou na lista de [arquivos não traduzidos](http://doc.php.net/revcheck.php?p=missfiles&lang=pt_br). *Issues* abertos para esses arquivos serão fechados, por serem situações já mapeadas.
 
 Algumas páginas do manual parecem estar parcialmente traduzidas. Isso ocorre porque o compilador do manual traduz algumas palavras automaticamente, como cabeçalhos de tabelas e títulos de seções. Esses casos estão incluídos nas listagens acima, e também terão os *issues* fechados, pela mesma razão acima.
 
