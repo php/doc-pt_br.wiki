@@ -6,7 +6,7 @@ Porém o guia original é longo e extenso, e aqui resumimos ao máximo as inform
 
 ## Estrutura da documentação
 
-O Manual do PHP é escrito em arquivos XML seguindo o padrão DocBook. Cada língua do manual é hospedada em repositórios GitHub separados. O manual em inglês fornece a estrutura básica, e as traduções vão lentamente incluindo arquivos em seus próprios repositórios.
+O Manual do PHP é escrito em arquivos XML seguindo o padrão DocBook. Cada língua do manual é hospedada em repositórios GitHub separados. O manual em inglês fornece a estrutura básica, e as traduções vão lentamente replicando os arquivos em seus próprios repositórios.
 
 Um processo de compilação especial mescla os arquivos traduzidos, complementando os arquivos faltantes com a versão do manual em inglês.
 
@@ -18,7 +18,7 @@ Os fontes do manual em inglês estão hospedados no repositório [`php/doc-en`](
 
 Os fontes do manual em inglês estão hospedados no no reposiório [`php/doc-pt_br`](https://github.com/php/doc-pt_br) do GitHub, e a coordenação deste manual ocorre através da maillist [doc-pt-br@lists.php.net](mailto:doc-pt-br@lists.php.net) e também através de *issues* e *pull requests* no repositório GitHub da tradução.
 
-Para se inscrever na listas dos originais e da tradução, envie um email para [phpdoc@lists.php.net](mailto:phpdoc@lists.php.net) e [doc-pt-br-subscribe@lists.php.net](mailto:doc-pt-br-subscribe@lists.php.net), respectivamente. E para acompanhar os repositórios, inscreva-se através da funcionalidade de `Watch` dos repositórios.
+Para se inscrever na listas dos originais e da tradução, envie um email para [phpdoc-subscribe@lists.php.net](mailto:phpdoc-subscribe@lists.php.net) e [doc-pt-br-subscribe@lists.php.net](mailto:doc-pt-br-subscribe@lists.php.net), respectivamente. E para acompanhar os repositórios, inscreva-se através da funcionalidade de `Watch` dos repositórios.
 
 Para além dos repositórios de fontes XML, há também o repositório [`php/doc-base`](https://github.com/php/doc-base), que contém o ferramental de validação e compilação do manual. Apesar dele ser uma parte importante do Manual do PHP em todas as linguagens, provavelmente somente os coordenadores das traduções acompanham esse repositório, não sendo parte do dia a dia de autores, editores e tradutores GitHub.
 
@@ -79,7 +79,7 @@ Para ver exemplos desses arquivos "não traduzir e não copiar", veja o conteúd
 
 Os fontes do manual seguem uma padronização específica para arquivos texto, a saber:
 
-* Somente codificação UTF-8, sem BOM;
+* Codificação UTF-8, sem BOM;
 * Somente fim de linhas `\n`;
 * Indentação somente espaços;
 * Espaços a direita removidos.
@@ -92,7 +92,7 @@ Arquivos em inglês podem conter uma tag de revisão fixa, na forma de um coment
 
 ## Validando suas alterações
 
-Cada vez que fizer alterações nos fontes da documentação, seja no Inglês ou numa tradução, você deve validar essas alterações para garantir que o manual esteja compilado sem erros. O script [configure.php](https://github.com/php/doc-base/blob/master/configure.php) contido no repositório [doc-base](https://github.com/php/doc-base) realiza essa validação. O que você deve fazer é:
+Cada vez que fizer alterações nos fontes da documentação, seja no Inglês ou numa tradução, você deve validar essas alterações para garantir que o manual esteja compilado sem erros. O script [configure.php](https://github.com/php/doc-base/blob/master/configure.php) realiza essa validação. O que você deve fazer é:
 
 * Para validar o manual em inglês:
 ```
@@ -104,11 +104,11 @@ php doc-base/configure.php
 php doc-base/configure.php --with-lang=pt_BR
 ```
 
-Quando o processamento acima termina com a mensagem `All good. Saving .manual.xml… done.` então o documento é válido, e você pode então submeter as alterações.
+Quando o processamento acima termina com a mensagem `All good. Saving .manual.xml` isso significa que a validação passou, e você pode então submeter as alterações.
 
 ## Enviando suas alterações
 
-O envio de alterações segue o fluxo normal do controle de versão git. Primeiro você executa os comandos `git add` e `git commit` no seu repositório local, e depois executa um `git push` contra um repositório público.
+O envio de alterações segue o fluxo normal do controle de versão `git`. Primeiro você executa os comandos `git add` e `git commit` no seu repositório local, e depois executa um `git push` contra um repositório público.
 
 Atenção na hora de formular a mensagem que acompanha os commits. É utilizado o seguinte padrão:
 
@@ -125,14 +125,18 @@ Linha final de comandos automáticos.
 
 A linha final reconhece comandos automatizados no formato:
 
-* `Closes GH-nnn` -- Automaticamente fecha um *issue* no GitHub associado.
-* `Fix #nnnnn: Bug title` -- Automaticamente fecha o respectivo bug no [bugtracker](https://bugs.php.net/);
+* `Closes GH-nnn` -- Automaticamente fecha um *issue* no GitHub associado;
+* `Fix #nnnnn: Bug title` -- Automaticamente fecha o respectivo bug no [bugtracker](https://bugs.php.net/).
 
 Os tradutores têm acesso para fazer `pull`s diretamente contra os repositórios oficiais. Para contribuições de pessoas sem acesso direto, após o `git pull` acima, é necessário iniciar um `pull request` na interface do GitHub, a partir do seu repositório fork.
 
+## Visualizando as alterações localmente
+
+O *Contribution Guide* tem uma página dedicada a explicar como [visualizar as alterações localmente](https://doc.php.net/guide/local-web-setup.md), sem ter de esperar o processo de compilação oficial.
+
 ## Visualizando as alterações online
 
-A documentação é compilada diariamente às 23:00 CST, e então sincronizada em vários sites espelho. Um site espelho especial está disponível no link [docs.php.net](http://docs.php.net/), onde a compilação do manual é atualizada a cada seis horas. Se algum erro ocorrer, a mensagem é encaminhada para a lista apropriada (`doc-$LANG@lists.php.net`). Os logs das compilações estão disponíveis no endereço [http://doc.php.net/logs/](http://doc.php.net/logs/).
+<del>A documentação é compilada diariamente às 23:00 CST, e então sincronizada em vários sites espelho. Um site espelho especial está disponível no link [docs.php.net](http://docs.php.net/), onde a compilação do manual é atualizada a cada seis horas. Se algum erro ocorrer, a mensagem é encaminhada para a lista apropriada (`doc-$LANG@lists.php.net`). Os logs das compilações estão disponíveis no endereço [http://doc.php.net/logs/](http://doc.php.net/logs/).</del>
 
 # Guia de estilo
 
@@ -143,11 +147,11 @@ A documentação é compilada diariamente às 23:00 CST, e então sincronizada e
 * Indentação com espaços;
 * Espaços à direita removidos.
 
-## Comprimentos de linha
+## Comprimento de linha
 
 ### Manual em inglês
 
-Mantenha as linhas dos arquivos XML em comprimentos em até 80 caracteres, mais ou menos. Também é recomendado começar novas sentenças em novas linhas, [mesmo que](https://sembr.org/) dentro de um parágrafo.
+Mantenha as linhas dos arquivos XML em comprimentos em até 80 caracteres, mais ou menos. Também é recomendado começar novas sentenças em novas linhas, mesmo que dentro de um [parágrafo](https://sembr.org/).
 
 ### Tradução brasileira
 
@@ -157,7 +161,7 @@ Isso porque o Inglês é uma língua bem sucinta, de forma que as linhas traduzi
 
 ## Whitespaces
 
-O XML é identado com um espaço. Não use tabulações. Para exemplos em código PHP, utilize os padrões específicos para [exemplos no manual](https://doc.php.net/guide/cs-for-examples).
+O XML é indentado com um espaço. Não use tabulações. Para exemplos em código PHP, utilize os padrões específicos para [exemplos no manual](https://doc.php.net/guide/cs-for-examples).
 
 ## Pontuação
 
@@ -183,13 +187,11 @@ Infelizmente não existe uma distinção clara ou vocabulário padronizado do qu
 
 # Apêndices
 
-O [PHP Manual Contribution Guide](http://doc.php.net/tutorial/) contém uma série de apêndices, com informações pontuais. Replicar aqui os dados específicos é contraproducente. A seguir é dado um resumo dessas informações, mas fica a sugestão de ler o texto original.
+O [PHP Manual Contribution Guide](http://doc.php.net/tutorial/) contém uma série de apêndices, com informações pontuais. Replicar aqui os apêndices seria contraproducente. A seguir é dado um resumo dessas informações, mas fica a sugestão de ler o texto original.
 
-O primeiro apêndice é uma [FAQ](http://doc.php.net/tutorial/faq.php), com informações pertinentes sobre como documentar uma nova extensão, , como fazer links para métodos de classe, como documentar informações de versionamento, links externos, formatação de notas, documentação de parâmetros opcionais e como lidar com texto repetitivo.
+O primeiro apêndice é uma [FAQ](http://doc.php.net/tutorial/faq.php), com informações pertinentes sobre como documentar uma nova extensão, como fazer links para métodos de classe, como documentar informações de versionamento, links externos, formatação de notas, documentação de parâmetros opcionais e como lidar com texto repetitivo.
 
 O segundo apêndice contém detalhes [ferramentas de qualidade](https://doc.php.net/guide/tools.md) auxiliares, tanto para o manual em inglês, como para traduções.
-
-O terceiro apêndice é bem interessante, e merece uma leitura: [Porque nós nos importamos com espaços invisíveis](http://doc.php.net/tutorial/whitespace.php). Esse é um padrão que é seguido à risca nos originais, mas que infelizmente nas traduções o negócio é bem mais relaxado. Vale a pena conhecer, e mais, praticar, como uma forma de gerar *diffs bonitos*, e assim ser mais *respeitado* nas comunidades open source.
 
 Os demais apêndices tratam de tags e entidades mais usadas no manual, como editar as notas de usuários, como visualizar o manual no computador local, e detalhes finais sobre como o manual é compilado e disponibilizado no site oficial.
 
