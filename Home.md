@@ -2,7 +2,7 @@
 
 Olá, e seja bem vindo!
 
-Caso tenha encontrado algum problema na tradução ou queira mexer em um arquivo desatualizado, você pode realizar alterações diretamente do seu navegador, por meio da interface do [GitHub](https://github.com/php/doc-pt_br/wiki/Roteiro-web), ou através da edição de [arquivos locais](https://github.com/php/doc-pt_br/wiki/Roteiro-git) (explicados mais abaixo).
+Caso tenha encontrado algum problema na tradução ou queira mexer em um arquivo desatualizado, você pode realizar alterações diretamente do seu navegador, diretamente pelas telas do GitHub, ou através da edição de arquivos, cujos procedimentos práticos são explicados mais abaixo.
 
 O manual do PHP é extenso e complexo. Para entender a estrutura e convenções utilizadas, há o também longo e detalhado [guia de edição do manual](https://github.com/php/doc-pt_br/wiki/Guia-de-edi%C3%A7%C3%A3o-do-manual), material básico para deseja trabalhar ativamente na tradução do manual
 
@@ -10,7 +10,7 @@ As discussões ocorrem via *issues* do repositório [GitHub](https://github.com/
 
 Depois do guia lido, você pode olhar também a lista de [prioridades](https://github.com/php/doc-pt_br/wiki/Prioridades), para saber o que traduzir primeiro. Ao traduzir ou atualizar um arquivo, não se esqueça de atualizar a [tag de revisão](https://github.com/php/doc-pt_br/wiki/Tag-de-revis%C3%A3o).
 
-## Roteiros de tradução
+## Procedimentos passo a passo
 
 O [roteiro web](https://github.com/php/doc-pt_br/wiki/Roteiro-web) mostra o passo a passo como atualizar um arquivo existente, ou traduzir um novo arquivo, usando apenas a interface web do GitHub. Ele é muito mais simples, porque não precisa instalar nada.
 
