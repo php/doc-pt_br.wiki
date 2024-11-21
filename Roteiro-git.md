@@ -112,14 +112,14 @@ Esse script verifica a integridade dos fontes XML, e na verdade faz muitas outra
 
 Há na verdade dois scripts interessantes para se utilizar sempre que for começar uma tradução ou atualização. A saber:
 
-* `all.sh`: Atualiza e compila o manual, regra um `revcheck.html` local. Primeira coisa a executar.
-* `conf.sh`: Atualiza e compila o manual, bom de executar a cada arquivo terminado.
+* `all.sh`: Atualiza e compila o manual, e gera um `revcheck.html` local. Bom para executar no começo de um dia de trabalho, e;
+* `conf.sh`: Atualiza e compila o manual, bom de executar a cada arquivo alterado.
 
-**Nota:** O `--disable-xpointer-reporting` desliga alguns avisos que são comuns e *normalmente* não são fatais. Mas caso o manual esteja com problema de compilação, remover essa opção pode ajudar a esclarecer a razão.
+**Nota:** O `--disable-xpointer-reporting` omite alguns avisos que são comuns e *normalmente* não são fatais. Mas caso o manual esteja com problema de compilação, remover essa opção pode ajudar a esclarecer a razão.
 
 ### Passo 2: Traduzir ou atualizar um arquivo
 
-O manual do PHP é um documento enorme, e trabalho não falta. Você pode escolher que tipo de contribuição realizar, embora normalmente exista um *issue* aberto no GitHub que serve de coordenação, para evitar trabalhos duplicados.
+O manual do PHP é um documento enorme, e trabalho não falta. Você pode escolher que tipo de contribuição realizar, embora normalmente exista um [*issue*](https://github.com/php/doc-pt_br/issues) aberto no GitHub que serve de coordenação, para evitar trabalhos duplicados.
 
 Existe um relatório que lista a situação do manual e quais arquivos precisam de atenção dos tradutores, chamado de *revcheck*. O comando `./all.sh` cria ele localmente, mas você pode consultar uma versão deste relatório online, pelos links a seguir. Em ordem de [prioridade](https://github.com/php/doc-pt_br/wiki/Prioridades), você deve se concentrar nos:
 
@@ -127,22 +127,22 @@ Existe um relatório que lista a situação do manual e quais arquivos precisam 
 * Arquivos [sem rastreamento](http://doc.php.net/revcheck.php?p=misstags&lang=pt_br).
 * Arquivos [não traduzidos](http://doc.php.net/revcheck.php?p=missfiles&lang=pt_br).
 
-Os links acima são atualizados uma vez por dia, e por isso mesmo podem estar desatualizados. Para saber a situação exata dos/nos seus clones locais, você pode usar o *revcheck*, criado pelo `./all.sh`, ou se quiser rodar apenas o *revcheck* sem mexer mais nada, isso é possível com os comandos seguintes:
+Os links acima são atualizados uma vez por dia, e por isso mesmo podem estar desatualizados. Para saber a situação exata dos/nos seus clones locais, você pode visualizar o `revcheck.html`, criado pelo `./all.sh`, ou se quiser criar apenas o `revcheck.html` sem mexer em mais nada, isso é possível com os comandos seguintes:
 
 ```
 php doc-base/scripts/revcheck.php pt_BR > revcheck.html
 xdg-open revcheck.html
 ```
 
-Já o processo de tradução em si é bem simples. Arquivos originais e traduzidos têm os mesmos caminhos relativos, mudando apenas a pasta inicial, `en` ou `pt_BR`. No caso de arquivo inexistente na tradução, basta copiar o arquivo do `en` para `pt_BR`, mantendo o caminho interno. Depois é abrir ambos os arquivos, original e tradução, copiar o XML em inglês e traduzir a parte texto, preservando *tags* e comentários XML.
+Já o processo de tradução em si é bem simples. Arquivos originais e traduzidos têm os mesmos caminhos dentro dos repositórios, mudando apenas a pasta inicial, `en` ou `pt_BR`. No caso de arquivo inexistente na tradução, basta copiar o arquivo do `en` para `pt_BR`, mantendo o caminho interno. Depois é abrir ambos os arquivos, original e tradução, copiar o XML em inglês e traduzir a parte texto, preservando *tags* e comentários XML.
 
 O script `open.sh` facilita muito esse procedimento de ficar abrindo o mesmo arquivo em duas pastas diferentes.
 
-`TODO:` Adaptar `open.sh` para usar o editor configurado no `git`, ou Gnome/KDE equivalente por default, e por fim descrever essa funcionalidade aqui.
+**Dica 1:** Veja como [configurar um editor de texto simples](https://github.com/php/doc-pt_br/wiki/Editores-de-texto), que permita abrir os arquivos lado a lado ou que permita alternar abas rapidamente via teclado. Abrir arquivos lado a lado ajuda na hora de novas traduções, e o rápido alternar abas permite descobrir alterações estruturais "no olho".
 
-**Dica 1:** Veja como [configurar um editor de texto simples](https://github.com/php/doc-pt_br/wiki/Editores-de-texto), que permita abrir os arquivos lado a lado ou que permitam alternar abas rapidamente via teclado. Abrir arquivos lado a lado ajuda na hora de novas traduções, e o rápido alternar abas permite descobrir alterações estruturais "no olho".
+**Dica 2:** Tente preservar a [quantidade linhas igual entre os dois arquivos](https://github.com/php/doc-pt_br/wiki/Guia-de-edi%C3%A7%C3%A3o-do-manual#comprimento-de-linha), além de manter as tags estruturais nas mesmas linhas entre original e tradução. Isso fará muita diferença depois, na hora de atualizar as traduções. É muito mais fácil encontrar o que é preciso atualizar quando essa “compatibilidade de linhas” é preservada.
 
-**Dica 2:** Tente preservar a [quantidade linhas igual entre os dois arquivos, além de manter as tags estruturais nas mesmas linhas entre original e tradução](https://github.com/php/doc-pt_br/wiki/Guia-de-edi%C3%A7%C3%A3o-do-manual#comprimento-de-linha). Isso fará muita diferença depois, na hora de atualizar as traduções. É muito mais fácil encontrar o que é preciso atualizar quando essa “compatibilidade de linhas” é preservada.
+**TODO:** Adaptar `open.sh` para usar o editor configurado no `git`, ou Gnome/KDE padrão, e por fim descrever essa funcionalidade aqui.
 
 ### Passo 3: Atualizar a tag de revisão
 
@@ -194,19 +194,19 @@ Antes de fazer um `push` para o seu fork ou um *pull request* contra o repositó
 
 ```
 ./conf.sh
-
-# ou
-
+```
+ou
+```
 php doc-base/configure.php --with-lang=pt_BR --enable-xml-details
 ```
 
-**Antes de gerar o patch atualize e valide.**
+**Sempre fazer isso antes de fazer qualquer comando `git`.**
 
-Ou o que é mais fácil de lembrar: **Sempre execute o `./conf.sh`, ao começar ou terminar!**
+Ou o que é mais fácil de lembrar: **Sempre execute o `./conf.sh`, ao antes e depois de mexer em qualquer arquivo!**
 
 **Observação 1:** O `conf.sh` atualiza o manual antes de compilar. Isso pode ser bom por um lado (melhora a certeza que o manual compila *depois* que enviar suas alterações), mas pode ter o efeito colateral de quebrar a *sua compilação local* por causa de alguma *alteração de terceiros*. Isso dificulta o problema de separar se a quebra é por conta de alguma alteração sua ou de algo que foi trazido na atualização. Mas não tem muita escapatória. Ninguém vai aplicar um patch com o manual quebrado, menos vai aplicar um patch que aparentemente quebre a compilação do manual, então melhor correr atrás e ter o manual sempre validando.
 
-**Observação 2:** Existe uma maneira de [visualizar suas alterações localmente](http://doc.php.net/tutorial/local-setup.php), sem esperar a publicação no site oficial. Mas isso também exige a instalação de um *toolchain* bem mais complicado. É bem possível conviver só validando o manual localmente, e revisar o resultado visual direto no servidor [http://docs.php.net/manual/pt_BR/](http://docs.php.net/manual/pt_BR/), um mirror que é atualizado a cada seis horas. Caso a alteração não apareça aqui depois desse tempo, pode ter ocorrido algum problema na compilação automática do manual, e os [logs](http://doc.php.net/logs/) devem ser verificados.
+**Observação 2:** Existe uma maneira de [visualizar suas alterações localmente](http://doc.php.net/tutorial/local-setup.php), sem esperar a publicação no site oficial, mas que exige a instalação de um *toolchain* bem mais extenso.
 
 ### Passo 5: Envio do seu trabalho
 
@@ -244,7 +244,9 @@ Parece muita coisa, e da primeira vez deve dar até medo. Mas não se preocupe. 
 
 E é isso. Terminou, daí é [GOTO 1](#passo-1-atualizando-os-fontes).
 
-## Anexo: Resolvendo a mensagem `commits ahead` no seu fork
+---
+
+## Avançado: Resolvendo a mensagem `commits ahead` no seu fork
 
 Depois de algum tempo, você pode notar que o seu repositório fork no GitHub apresenta a mensagem `This branch is N commits ahead`, mesmo após todas as suas alterações terem sido aceitas e todos os repositórios estarem sincronizados. Uma (longa) explicação das causas dessa eterna dessincronização é dada [neste link](http://www.bacci.com.br/andre/blog/2024/11/github-commits-ahead-after-merge/), mas aqui focaremos apenas em como fazer a mensagem sumir.
 
@@ -266,3 +268,7 @@ O segundo grupo de comandos já envolve alterações destrutivas. No caso o `reb
 Por fim, o `git push --force` sobrescreve o ramo `master` do repositório remoto `origin` com os dados locais, efetivamente apagando dados no repositório remoto. O repositório `origin` deve ser o seu fork GitHub no caso, e é criado automaticamente pelo `git clone`. Note que entre os comandos de configuração, tomamos o cuidado de invalidar a URL de push de `upstream`, e assim evitar acidentes.
 
 Porém isso não evita a rota destrutiva que tradutores com acesso direto *sempre possuem*, então as pessoas com acesso direto devem tomar cuidados redobrados, de somente executar esses comandos em checkouts de repositórios secundários (ou melhor ainda, nunca executar esses comandos).
+
+## Avançado: Usando *branchs* descartáveis para evitar merges e dessincronização
+
+`TODO`
