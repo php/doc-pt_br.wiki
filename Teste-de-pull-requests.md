@@ -42,7 +42,7 @@ Os scripts seguintes são primariamente utilizados durante a tradução corrique
 
 - `conf.sh`: Atualiza o checkout local e testa a integridade do XML. Utilizar durante um processo de tradução longo, para manter sua cópia local compilando.
 
-- `diff.sh`: Mostra alterações em curso (apenas na tradução). Importante para revisar suas alterações antes de enviar correções. [Nós nos importamos com espaços invisíveis](http://doc.php.net/tutorial/whitespace.php).
+- `diff.sh`: Mostra alterações em curso (apenas na tradução). Importante para revisar suas alterações antes de enviar correções.
 
 - `find.sh`: Realiza uma pesquisa textual nos diretórios de texto (ignora o `doc-base/`). Utilizar quando precisar encontrar um `xml:id` perdido ou uma palavra errada, no original ou na tradução.
 
@@ -50,6 +50,6 @@ Os scripts seguintes são primariamente utilizados durante a tradução corrique
 
 - `open.sh`: Informe um único nome de arquivo, e o script tentará abrir o arquivo original e traduzido, lado a lado, com os mesmos caminhos relativos. Um dos scripts que mais poupam tempo na vida do tradutor.
 
-- `trim.sh`: Normalizador de espaços e linhas. Na prática faz a sincronia de linhas em branco e espaços à esquerda, e elimina os espaços à direita no arquivo traduzido, utilizando o arquivo original como modelo.
+- `trim.sh`: Normalizador de espaços e linhas. Na prática faz a sincronia de linhas em branco e espaços à esquerda, e elimina os espaços à direita, nos arquivos traduzidos em alteração, utilizando os arquivos originais como modelo.
 
-- `wipe.sh`: Elimina todas as alterações e commits locais dos repositórios locais. **CUIDADO!** Sai apagando tudo sem perguntar.
+- `wipe.sh`: Elimina todas as alterações e commits locais dos repositórios locais. **CUIDADO!** Comando destrutivo. Sai apagando tudo sem perguntar.
