@@ -1,12 +1,12 @@
 ### Cadastro ou login no Github
 
-Para iniciar com sua contribuição ao manual utilizando a interface web do GitHub, basta seguir esses passos:
+Para iniciar com sua contribuição ao manual utilizando a interface web do GitHub, basta seguir esses passos.
 
 As funcionalidades ocorrem dentro de uma conta do GitHub. Faça o [login](https://github.com/login) ou [cadastre-se](https://github.com/join).
 
 ### Fork no projeto de tradução
 
-Vá até a [página principal da tradução](https://github.com/php/doc-pt_br) e clique em `Fork`, acima e à direita da página. Isso irá criar uma cópia do repositório sob seu total controle.
+Vá até a [página inicial da tradução](https://github.com/php/doc-pt_br) e clique em [`Fork`](https://github.com/php/doc-pt_br/fork), acima e à direita da página. Isso irá criar uma cópia do repositório sob seu usuário, e sob seu controle.
 
 ![image](https://user-images.githubusercontent.com/10078152/212372298-ce61286d-45ea-4f15-b155-4eb45f518ce2.png)
 
@@ -16,21 +16,21 @@ Localize o arquivo que deseja alterar a partir da [página de códigos fonte](ht
 
 ![image](https://user-images.githubusercontent.com/10078152/212372915-2845ebc1-8e93-4481-98af-8249dc92d7cb.png)
 
-Caso esteja editando o arquivo a partir da listagem de [arquivos desatualizados](http://doc.php.net/revcheck.php?p=files&lang=pt_br), é importante alterar a [tag de revisão](https://github.com/php/doc-pt_br/wiki/Tag-de-revis%C3%A3o) e preencher o campo `Status:` com o hash do arquivo em inglês dessa listagem.
+Caso esteja editando o arquivo a partir da listagem de [arquivos desatualizados](http://doc.php.net/revcheck.php?p=files&lang=pt_br), é importante alterar a [tag de revisão](https://github.com/php/doc-pt_br/wiki/Tag-de-revis%C3%A3o) e preencher o campo `EN-Revision:` com o hash do arquivo em inglês dessa listagem.
 
 ### Arquivos não traduzidos
 
 No GitHub da tradução existem só os arquivos já traduzidos. Para acrescentar um novo arquivo, basta clicar em `Add file` > `Create new file`. Será aberta uma tela para informar o caminho completo e o nome do novo arquivo, que deve ser idêntico ao arquivo original.
 
-Para criar um arquivo dentro de um diretório novo, basta informar o caminho completo do arquivo, com os nomes de diretórios separados por barra normal (`/`), que a interface fará a criação automaticamente.
+Para criar um arquivo dentro de um diretório novo, basta informar o caminho completo do arquivo, com os nomes de diretórios separados por barra normal (`/`), que a interface fará a criação de diretórios automaticamente.
 
-Quanto terminar as alterações não se esqueça de criar uma [tag de revisão](https://github.com/php/doc-pt_br/wiki/Tag-de-revis%C3%A3o) e salvar suas alterações!
+Quanto terminar as alterações não se esqueça de criar ou editar a [tag de revisão](https://github.com/php/doc-pt_br/wiki/Tag-de-revis%C3%A3o) e salvar suas alterações!
 
 ![image](https://user-images.githubusercontent.com/10078152/212373761-18e78997-18e8-4a46-83b6-80e9711a6e24.png)
 
 ### Enviar modificações
 
-Para enviar as suas modificações:
+Assim que terminar, envie suas alterações para revisão:
 
 1. Navegue até a página `Code` de seu *fork*, e clique em `Contribute` e depois em `Open pull request`.
 
