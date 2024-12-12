@@ -257,9 +257,9 @@ Só adianto que se tratam de alterações em princípio destrutivas, e por isso 
 git fetch upstream
 
 git switch master
-git rebase -s ours upstream/master
+git rebase -s ours upstream/master    # DESTRÓI dados locais
 
-git push  --force origin +master
+git push  --force origin +master      # DESTRÓI dados remotos
 ```
 
 O primeiro comando apenas baixa dados do repositório oficial no seu fork. Se ele falhar, veja e execute os comandos relacionados a `upstream` mencionados na seção "Configurações iniciais".
