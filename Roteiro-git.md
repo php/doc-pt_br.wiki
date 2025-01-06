@@ -247,29 +247,6 @@ E é isso. Terminou, daí é [GOTO 1](#passo-1-atualizando-os-fontes).
 
 ---
 
-## Avançado: Resolvendo a mensagem `commits ahead` no seu fork
-
-Depois de algum tempo, você pode notar que o seu repositório fork no GitHub apresenta a mensagem `This branch is N commits ahead`, mesmo após todas as suas alterações terem sido aceitas e todos os repositórios estarem sincronizados. Uma (longa) explicação das causas dessa eterna dessincronização é dada [neste link](http://www.bacci.com.br/andre/blog/2024/11/github-commits-ahead-after-merge/), mas aqui focaremos apenas em como fazer a mensagem sumir.
-
-Só adianto que se tratam de alterações em princípio destrutivas, e por isso mesmo que só devem ser realizadas no seu repositório fork, e nunca contra os repositórios oficiais. Aviso dado, bora lá. Os comandos para remover a mensagem são os seguintes, separados em três blocos:
-
-```
-git fetch upstream
-
-git switch master
-git rebase -s ours upstream/master    # DESTRÓI dados locais
-
-git push  --force origin +master      # DESTRÓI dados remotos
-```
-
-O primeiro comando apenas baixa dados do repositório oficial no seu fork. Se ele falhar, veja e execute os comandos relacionados a `upstream` mencionados na seção "Configurações iniciais".
-
-O segundo grupo de comandos já envolve alterações destrutivas. No caso o `rebase` reescreve os commits no histórico local, e isso dessincroniza o fork GitHub do seu clone local. O sinal que as coisas deram certo é o `rebase` terminar com a mensagem `Successfully rebased and updated refs/heads/master.` Caso alguma coisa dê errado, basta executar um `git rebase --abort`, que tudo volta como antes.
-
-Por fim, o `git push --force` sobrescreve o ramo `master` do repositório remoto `origin` com os dados locais, efetivamente apagando dados no repositório remoto. O repositório `origin` deve ser o seu fork GitHub no caso, e é criado automaticamente pelo `git clone`. Note que entre os comandos de configuração, tomamos o cuidado de invalidar a URL de push de `upstream`, e assim evitar acidentes.
-
-Porém isso não evita a rota destrutiva que tradutores com acesso direto *sempre possuem*, então as pessoas com acesso direto devem tomar cuidados redobrados, de somente executar esses comandos em checkouts de repositórios secundários (ou melhor ainda, nunca executar esses comandos).
-
 ## Avançado: Usando *branchs* descartáveis para evitar todos os problemas
 
 O GitHub é realmente muito bom, mas tem uma enorme pegadinha. O uso de *squash merges* pela interface web **necessariamente** torna dois ramos incompatíveis entre si, o que por sua vez, torna dois repositórios incompatíveis entre si.
@@ -314,3 +291,56 @@ Nenhum repositório sem sincronia, nenhum repositório incompatível. O próximo
 
 E o melhor de tudo, isso até permite fazer várias coisas em paralelo. Você pode a qualquer momento fazer um `git switch` e "voltar" nos ramos locais, que essas alterações vão cair nos PRs separados, mesmo que eles já estejam abertos.
 Muitas coisas funcionam muito melhor, com *branches* separados, depois que você descobre que o `git switch` é um verdadeiro amigo.
+
+## Avançado: Rebase automatizado em uma linha
+
+Você pode se encontrar na triste situação que as alterações de um ramo no seu clone entrarem em conflito com alterações no upstream. Em outras palavras, quando o GitHub reclama que um Pull Request não pode ser aplicado por causa de conflitos, basicamente porque ocorreram alterações simultâneas em um mesmo pedaço de algum arquivo. A solução para isso é o temido `rebase`. E temido porque, quando dá errado, começam mensagens de erros mil, aparentemente intermináveis, o que normalmente levam as pessoas a simplesmente apagam o clone, e mesmo o fork inteiro em conflito, recriar tudo, para daí então recriar as alterações e por fim reenviar um PR todo novo. Isso não é necessário.
+
+*Geralmente* os rebases automatizados funcionam bem, mas mesmo quando eles falham, tem uma forma de ser tudo ou nada. Ele funciona completamente, ou ele falha completamente, sem as aterrorizantes mensagens de erro infindáveis. A sequência é descrita abaixo. Mas nada como você ir lá e tirar uma cópia do clone, e assim poder simplesmente ter confiança que tudo pode voltar ao normal se o procedimento abaixo ainda assim assustar. Bora lá:
+
+```
+git fetch upstream
+git switch master                     # Ou nome do ramo a reescrever
+```
+
+Os comandos acima apenas atualizam dados, e não geram alterações. Agora chegou o ponto da reescrita. Execute *um* dos comandos abaixo:
+
+```
+git rebase -Xtheirs upstream/master   # Rebase preferindo suas alterações
+git rebase -Xours   upstream/master   # Rebase preferindo alterações upstream
+```
+
+Eu bem imagino, que sua reação ao ler os comandos acima é desconfiar que os comandos estão errados, afinal a opção `theirs`/`ours` parece invertida. Pois é. É invertido mesmo.
+
+Se tudo der certo, não vai aparecer mensagem nenhuma. Apenas inspecione pelo `git log` que suas alterações ainda existem, porém agora com hashs diferentes. Agora vem a hora perigosa, de fazer um `git push --force`, que tem o efeito de *destruir* hashs nos repositórios remotos. Antes de fazer isso, execute um:
+```
+git remote -v
+```
+Para confirmar que você os remotos que serão afetados se tratam do seus fork, e *nunca* dos repositórios oficiais. Confirmado isso, é só fazer o comando `push` acima, o que sincroniza o seu fork e clone, e permitirá que PRs possam novamente ser aplicados automaticamente pela interface do GitHub.
+Caso de qualquer problema, em qualquer ponto do processo, basta executar um:```
+git rebase --abort
+```
+E as coisas voltam como eram, antes de começar o rebase.
+
+## Avançado: Resolvendo a mensagem `commits ahead` no seu fork
+
+Depois de algum tempo, você pode notar que o seu repositório fork no GitHub apresenta a mensagem `This branch is N commits ahead`, mesmo após todas as suas alterações terem sido aceitas e todos os repositórios estarem sincronizados. Uma (longa) explicação das causas dessa eterna dessincronização é dada [neste link](http://www.bacci.com.br/andre/blog/2024/11/github-commits-ahead-after-merge/), mas aqui focaremos apenas em como fazer a mensagem sumir.
+
+Só adianto que se tratam de comandos **DESTRUTIVOS**, e por isso mesmo que só devem ser realizados no seu repositório fork, e nunca contra os repositórios oficiais. Aviso dado, bora lá. Os comandos para remover a mensagem são os seguintes, separados em três blocos:
+
+```
+git fetch upstream
+git switch master                     # Nome do ramo a recriar
+
+git rebase -s ours upstream/master    # DESTRÓI dados locais
+
+git push  --force origin +master      # DESTRÓI dados remotos
+```
+
+O primeiro comando apenas baixa dados do repositório oficial no seu fork. Se ele falhar, veja e execute os comandos relacionados a `upstream` mencionados na seção "Configurações iniciais".
+
+O segundo grupo já envolve alterações destrutivas. No caso o `rebase` reescreve os commits no histórico local, e isso dessincroniza o fork GitHub do seu clone local. O sinal que as coisas deram certo é o `rebase` terminar com a mensagem `Successfully rebased and updated refs/heads/master.` Caso alguma coisa dê errado, basta executar um `git rebase --abort`, que tudo volta como antes.
+
+Por fim, o `git push --force` sobrescreve o ramo `master` do repositório remoto `origin` com os dados locais, efetivamente apagando dados no repositório remoto. O repositório `origin` deve ser o seu fork GitHub no caso, e é criado automaticamente pelo `git clone`. Note que entre os comandos de configuração, tomamos o cuidado de invalidar a URL de push de `upstream`, e assim evitar acidentes.
+
+Porém isso não evita a rota destrutiva que tradutores com acesso direto *sempre possuem*, então as pessoas com acesso direto devem tomar cuidados redobrados, de somente executar esses comandos em checkouts de repositórios secundários (ou melhor ainda, nunca executar esses comandos).
