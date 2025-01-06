@@ -317,9 +317,13 @@ Se tudo der certo, não vai aparecer mensagem nenhuma. Apenas inspecione pelo `g
 git remote -v
 ```
 Para confirmar que você os remotos que serão afetados se tratam do seus fork, e *nunca* dos repositórios oficiais. Confirmado isso, é só fazer o comando `push` acima, o que sincroniza o seu fork e clone, e permitirá que PRs possam novamente ser aplicados automaticamente pela interface do GitHub.
-Caso de qualquer problema, em qualquer ponto do processo, basta executar um:```
+
+Caso de qualquer problema, em qualquer ponto do processo, basta executar um:
+
+```
 git rebase --abort
 ```
+
 E as coisas voltam como eram, antes de começar o rebase.
 
 ## Avançado: Resolvendo a mensagem `commits ahead` no seu fork
