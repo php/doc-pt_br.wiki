@@ -292,7 +292,24 @@ Nenhum repositório sem sincronia, nenhum repositório incompatível. O próximo
 E o melhor de tudo, isso até permite fazer várias coisas em paralelo. Você pode a qualquer momento fazer um `git switch` e "voltar" nos ramos locais, que essas alterações vão cair nos PRs separados, mesmo que eles já estejam abertos.
 Muitas coisas funcionam muito melhor, com *branches* separados, depois que você descobre que o `git switch` é um verdadeiro amigo.
 
-## Avançado: Rebase automatizado em uma linha
+## Avançado: Rebase automatizado de *branch* descartável em conflito
+
+Mesmo utilizando *branchs* descartáveis, as vezes ocorrem conflitos apenas pelo uso dos *squash merges* do GitHub, que na prática criam um commit novo que por "não existir" nem no *fork*, nem no clone local, ele sempre gera conflito nos *pull request*. Isso também ocorre quando você faz puxa um *branch* de um *branch*, e cai no mesmo problema quando o primeiro *branch* é mesclado usando a opção *squash*.
+
+Para resolver isso, o jeito é recriar a história do seu branch descartável, de forma a incluir o commit *squashed* e eliminando as duplicações. Toda documentação e discussão de internet de como fazer isso é incrivelmente confusa, e aqui estou explicando os passos mais automatizados possíveis.
+
+O procedimento consiste em migrar para o *branch* `master`, atualizá-lo, e daqui tirar um novo branch temporário. Até agora, nada complicado. O último comando é o temido `rebase`, já na sua forma automatizada. Apenas para lembrar, se qualquer coisa der errado, basta executar um `git rebase --abort` e tudo volta como antes.
+
+```
+git switch master
+git pull
+git branch temp
+git rebase -s ours BRANCH
+```
+
+Você tem *enormes* chances de tudo dar certo, e os comandos acima terminam com um `Successfully rebased and updated refs/heads/temp.`. Pode checar observando o histórico com um `git log` ou checando o conteúdo dos arquivos. Após isso, você pode remover o branch quebrado com um `git branch -d NOME` e renomear o branch temporário com um `git branch -m OLD NEW`.
+
+## Avançado: Rebase automatizado para solução de conflito
 
 Você pode se encontrar na triste situação que as alterações de um ramo no seu clone entrarem em conflito com alterações no upstream. Em outras palavras, quando o GitHub reclama que um Pull Request não pode ser aplicado por causa de conflitos, basicamente porque ocorreram alterações simultâneas em um mesmo pedaço de algum arquivo. A solução para isso é o temido `rebase`. E temido porque, quando dá errado, começam mensagens de erros mil, aparentemente intermináveis, o que normalmente levam as pessoas a simplesmente apagam o clone, e mesmo o fork inteiro em conflito, recriar tudo, para daí então recriar as alterações e por fim reenviar um PR todo novo. Isso não é necessário.
 
